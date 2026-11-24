@@ -20,7 +20,7 @@ jpg_cfg_t cfg)
 {
     cout << endl;
     cout << "+-------------------------------+" << endl;
-    cout << "| XKJPG     VERSION: 2024.05.08 |" << endl;
+    cout << "| XKJPG     VERSION: 2026.09.17 |" << endl;
     cout << "+-------------------------------+" << endl;
     cout << endl;
 }
