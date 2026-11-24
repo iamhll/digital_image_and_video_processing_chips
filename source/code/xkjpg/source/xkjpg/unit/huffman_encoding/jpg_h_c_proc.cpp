@@ -142,11 +142,11 @@ void JPG_H_C::procCore()
                 }
 
                 // symbol generate
-                int numCoeRle;
-                numCoeRle = procCorePre(idxChn);
+                int numRle;
+                numRle = procCorePre(idxChn);
 
                 // huffman encoding
-                procCoreEnc(idxChn, numCoeRle);
+                procCoreEnc(idxChn, numRle);
             }
         }
     }
@@ -155,6 +155,7 @@ void JPG_H_C::procCore()
 // procCorePrePractice
 int JPG_H_C::procCorePrePractice(int idxChn)
 {
+    int idxRle = 0;
     // INPUT
     // m_datCoeZigZag: value of the    coefficient data of the current  block in zig-zag order
     // m_datCoeDcPrev: value of the DC coefficient data of the previous block
@@ -162,6 +163,7 @@ int JPG_H_C::procCorePrePractice(int idxChn)
     // OUTPUT
     // m_datSymBol: value of symbol   data of the current block
     // m_datRes   : value of residual data of the current block
+    return idxRle;
 }
 
 // procCoreEnc
