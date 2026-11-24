@@ -94,9 +94,9 @@ void JPG_KNL::loadFileBs()
     FILE* fptBs = fopen(strFileCfg.c_str(), "rb");
 
     // load
-    fseek(fptBs,-2,SEEK_END); // !!! BYTE_EOI
+    fseek(fptBs, -2, SEEK_END); // !!! BYTE_EOI
     int sizRbs = ftell(fptBs) - m_cfg->idxBsCfg;
-    fseek(fptBs,m_cfg->idxBsCfg,SEEK_SET);
+    fseek(fptBs, m_cfg->idxBsCfg, SEEK_SET);
     memset(m_datRbsFrame, 0, JPG_NUMB_CHN * JPG_SIZE_FRAME_MAX_Y * JPG_SIZE_FRAME_MAX_X * sizeof(jpg_pxl_t));
     assert(fread(m_datRbsFrame, sizeof(uint8_t), sizRbs, fptBs) == (size_t)sizRbs);
     fclose(fptBs);

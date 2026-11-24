@@ -7,11 +7,6 @@
     //  Description    : unit related headers
     //
 //------------------------------------------------------------------------------
-    //
-    //  Modified       : 2022-12-09 by HLL, LYZ
-    //  Description    : fully tidied up
-    //
-//------------------------------------------------------------------------------
 
 #ifndef __JPG_UNIT_HPP__
 #define __JPG_UNIT_HPP__

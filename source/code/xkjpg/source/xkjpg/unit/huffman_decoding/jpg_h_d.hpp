@@ -49,6 +49,7 @@
         #define JPG_H_D_DATA_WORD_LOS          0x000c  ///< constant word   for length of scan  header
         #define JPG_H_D_DATA_WORD_LOF0         0x0011  ///< constant word   for length of frame header (baseline)
 
+
 //*** CLASS ********************************************************************
 // JPG_H_D
 class JPG_H_D: public JPG_UNIT

@@ -7,11 +7,6 @@
     //  Description    : common headers
     //
 //------------------------------------------------------------------------------
-    //
-    //  Modified       : 2022-12-09 by HLL, LYZ
-    //  Description    : fully tidied up
-    //
-//------------------------------------------------------------------------------
 
 #ifndef __JPG_COMMON_HPP__
 #define __JPG_COMMON_HPP__

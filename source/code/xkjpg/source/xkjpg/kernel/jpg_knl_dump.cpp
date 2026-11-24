@@ -317,7 +317,7 @@ int idxLaC, int idxTypeCoe)
     string strPst    = "dat";
     int    datMsk    = 0xff;
     string strFmt    = "%02x";
-    int    idxDlt    = 1;
+  //int    idxDlt    = 1;
     for (int i = 0; i < JPG_NUMB_SYMBOL_MAX; ++i) {
         JPG_FUNC_DUMP_D_0(m_dumpDatSymbolDhtFlg[idxLaC * JPG_NUMB_LAC + idxTypeCoe]
             ,             m_dumpDatSymbolDhtFpt[idxLaC * JPG_NUMB_LAC + idxTypeCoe]

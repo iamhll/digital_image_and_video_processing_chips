@@ -130,7 +130,7 @@ const string *strKey, const string *strDat)
     // variables
     const char *datAsCStr   = strDat->data();
     int         datAsInt    = atoi(strDat->data());
-    double      datAsDouble = atof(strDat->data());
+  //double      datAsDouble = atof(strDat->data());
     bool        datAsBool   = datAsInt ? true : false;
 
     // mapping

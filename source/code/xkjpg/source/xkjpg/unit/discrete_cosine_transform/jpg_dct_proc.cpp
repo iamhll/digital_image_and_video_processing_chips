@@ -7,13 +7,6 @@
     //  Description    : discrete_cosine_transform related codes (proc)
     //
 //------------------------------------------------------------------------------
-    //
-    //  Modified       : 2022-12-09 by HLL, LYZ
-    //  Description    : fully tidied up
-    //  Modified       : 2022-06-07 by LYZ
-    //  Description    : DCT coeffcients optimized
-    //
-//------------------------------------------------------------------------------
 
 //*** INCLUDE ******************************************************************
 #include "jpg_dct.hpp"

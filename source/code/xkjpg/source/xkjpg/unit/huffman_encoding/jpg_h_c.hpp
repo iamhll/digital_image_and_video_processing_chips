@@ -7,11 +7,6 @@
     //  Description    : huffman_encoding related headers
     //
 //------------------------------------------------------------------------------
-    //
-    //  Modified       : 2022-12-09 by HLL, LYZ
-    //  Description    : fully tidied up
-    //
-//------------------------------------------------------------------------------
 
 #ifndef __JPG_H_C_HPP__
 #define __JPG_H_C_HPP__

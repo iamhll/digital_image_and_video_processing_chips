@@ -7,13 +7,6 @@
     //  Description    : configuration related codes (dump)
     //
 //------------------------------------------------------------------------------
-    //
-    //  Modified       : 2023-07-27 by HLL
-    //  Description    : data width optimized
-    //  Modified       : 2023-07-27 by HLL
-    //  Description    : frame size used for reg dump fixed to 16384
-    //
-//------------------------------------------------------------------------------
 
 //*** INCLUDE ******************************************************************
 #include "jpg_cfg.hpp"
