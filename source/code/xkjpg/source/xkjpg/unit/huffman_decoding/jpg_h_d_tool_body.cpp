@@ -55,10 +55,12 @@ void JPG_H_D::decBody(int idxChn, int idxSubX, int idxSubY)
     int sizBitTemp = 0;
     int sizHuffmanCode = 0;
     int datHuffmanCode = 0;
+
     // main body
     assert(m_sizShifter >= JPG_H_D_SIZE_SHIFTER_THRESH);
     sizBitTemp += JPG_H_D_SIZE_SHIFTER_THRESH;
     datBitTemp = m_datShifter >> (m_sizShifter - JPG_H_D_SIZE_SHIFTER_THRESH);
+
     // huffman decode
     {
         uint32_t datCodeThreshPrev = 0;
@@ -81,7 +83,7 @@ void JPG_H_D::decBody(int idxChn, int idxSubX, int idxSubY)
     sizBitTemp -= sizHuffmanCode;
     datBitTemp -= datHuffmanCode << sizBitTemp;
 
-    // write in 
+    // write in
     int sizCoeQtz = datCategory % (1 << JPG_H_D_DATA_SYMBOL_SIZ_WD);
     int numRunLenth = datCategory >> JPG_H_D_DATA_SYMBOL_SIZ_WD;
     if (datCategory == JPG_H_D_DATA_SYMBOL_ZRL && m_numPxlBlk > 0) {

@@ -41,7 +41,7 @@ void JPG_KNL::dumpFile()
     }
 
     if (m_cfg->idxFrame == 0) {
-        if ((jpg_enmModRun_t)m_cfg->enmModRun == jpg_enmModRun_t::DEC 
+        if ((jpg_enmModRun_t)m_cfg->enmModRun == jpg_enmModRun_t::DEC
         && (  (jpg_enmDump_t)m_cfg->enmDump   >= jpg_enmDump_t::INOUT)) {
             for (int idxLaC = 0; idxLaC < JPG_NUMB_LAC; ++idxLaC) {
                 for (int idxTypCoe = 0; idxTypCoe < (int)jpg_enmCoe_t::NUMB; ++idxTypCoe) {
