@@ -33,19 +33,25 @@ private:
 //--- PRIVATE VARIABLE -----------------
 private:
     // pixel (ori)
+        ///                         value of the original data of the current MB
+        ///                         [channel     ][idx y      ][idx x      ]
         jpg_pxl_t (*m_true_datOriMb)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
 
     // pixel (rec)
+        ///                         value of the reconstructed data of the current MB
+        ///                         [channel     ][idx y      ][idx x      ]
         jpg_pxl_t (*     m_datRecMb)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
         jpg_pxl_t (*m_true_datRecMb)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
 
     // transformation (tsf)
-        //                     [pixel position y][pixel position x]
-        double (*m_datCoeTsf08)[JPG_SIZE_BLK    ][JPG_SIZE_BLK    ];
+        ///                    value of the coefficient data for DCT
+        ///                    [idx y       ][idx x       ]
+        double (*m_datCoeTsf08)[JPG_SIZE_BLK][JPG_SIZE_BLK];
 
     // transformation (qtz)
-        //                      [channel     ][pixel position y][pixel position x]
-        double (*m_datCoeQtzInv)[JPG_NUMB_CHN][JPG_SIZE_BLK    ][JPG_SIZE_BLK    ];
+        ///                     value of the coefficient data for quantization
+        ///                     [channel     ][idx y       ][idx x       ]
+        double (*m_datCoeQtzInv)[JPG_NUMB_CHN][JPG_SIZE_BLK][JPG_SIZE_BLK];
 
 
 //--- PRIVATE FUNCTION -----------------
@@ -58,8 +64,10 @@ private:
     // process
         virtual void procPrev();
         virtual void procCore();
-                void procCoreMbFt();
-                void procCoreMbBt();
+                void procCoreMbFt        ();
+                void procCoreMbFtPractice();
+                void procCoreMbBt        ();
+                void procCoreMbBtPractice();
         virtual void procPost();
 
     // dump

@@ -53,30 +53,10 @@ void JPG_H_C::procPrev()
         }
 
         // create huffman table
-        memset(*m_numBitDict, 0, sizeof(*m_numBitDict));
-        memset(*m_datBitDict, 0, sizeof(*m_datBitDict));
-        for (int idxCoeType = 0; idxCoeType < (int)jpg_enmCoe_t::NUMB; ++idxCoeType) {
-            for (int idxLaC = 0; idxLaC < m_cfg->numLaC; ++idxLaC) {
-                int idxSymbolDht = 0;
-                int datBitTemp   = 0;
-                for (int idxLengthDht = 0; idxLengthDht < JPG_H_C_SIZE_CODE_MAX; ++idxLengthDht) {
-                    int nBits        = idxLengthDht + 1;
-                    int numSymbol    = jpg_m_numSymbolDht[idxCoeType][idxLaC][idxLengthDht];
-                    int numSymbolcnt = 0;
-                    for (numSymbolcnt = 0;numSymbolcnt < numSymbol; ++numSymbolcnt) {
-                        int enmCoeCat = jpg_m_datSymbolDht[idxCoeType][idxLaC][idxSymbolDht];
-                        (*m_numBitDict)[idxCoeType][idxLaC][enmCoeCat] = nBits;
-                        (*m_datBitDict)[idxCoeType][idxLaC][enmCoeCat] = datBitTemp;
-                        datBitTemp++;
-                        idxSymbolDht++;
-                    }
-                    datBitTemp = datBitTemp << 1;
-                }
-            }
-        }
+        procPrevIni();
 
         // dumpDatCoeQtz
-        // dumpNumBitDict dumpDatBitDict
+        // dumpNumBitLut dumpDatPrefixLut
         if (   (jpg_enmDump_t)m_cfg->enmDump    >= jpg_enmDump_t::INOUT
             || (jpg_enmDump_t)m_cfg->h_cEnmDump >= jpg_enmDump_t::INOUT
             || (jpg_enmDump_t)m_cfg->itfEnmDump >= jpg_enmDump_t::INOUT
@@ -86,8 +66,8 @@ void JPG_H_C::procPrev()
             }
             for (int enmCoe = 0; enmCoe < (int)jpg_enmCoe_t::NUMB; ++enmCoe) {
                 for (int idxLaC = 0; idxLaC < JPG_NUMB_LAC; ++idxLaC) {
-                    dumpNumBitDict(enmCoe,idxLaC);
-                    dumpDatBitDict(enmCoe,idxLaC);
+                    dumpSizPrefixLut(enmCoe,idxLaC);
+                    dumpDatPrefixLut(enmCoe,idxLaC);
                 }
             }
         }
@@ -106,6 +86,21 @@ void JPG_H_C::procPrev()
         memset(m_datCoeDcPrev, 0, sizeof(m_datCoeDcPrev));
     }
 }
+
+// procPrevIniPractice
+void JPG_H_C::procPrevIniPractice()
+{
+    // INPUT
+    // JPG_H_C_SIZE_DHT_MAX: maximum size of DHT
+    // m_cfg->numLaC       :       number of channel
+    // jpg_m_numSymbolDht  :       number of DHT symbol
+    // jpg_m_datSymbolDht  :        value of DHT symbol
+
+    // OUTPUT
+    // m_sizPrefixLut      :        size  of the prefix in the LUT for Huffman codec
+    // m_datPrefixLut      :        value of the prefix in the LUT for Huffman codec
+}
+
 
 // procCore
 void JPG_H_C::procCore()
@@ -128,7 +123,7 @@ void JPG_H_C::procCore()
                                     continue;
                                 int true_idxY = (idxSubY + m_cfg->idxMbR) * JPG_SIZE_BLK + idxY;
                                 int true_idxX = idxSubX * JPG_SIZE_BLK + idxX;
-                                (*m_datCoeZigZag)[idxChn][idxZigZag] = (*m_datCoeMb)[idxChn][true_idxY][true_idxX];
+                                (*m_datCoeBlkZigZag)[idxChn][idxZigZag] = (*m_datCoeMb)[idxChn][true_idxY][true_idxX];
                                 idxZigZag++;
                             }
                         }
@@ -139,7 +134,7 @@ void JPG_H_C::procCore()
                                     continue;
                                 int true_idxY = (idxSubY + m_cfg->idxMbR) * JPG_SIZE_BLK + idxY;
                                 int true_idxX = idxSubX * JPG_SIZE_BLK + idxX;
-                                (*m_datCoeZigZag)[idxChn][idxZigZag] = (*m_datCoeMb)[idxChn][true_idxY][true_idxX];
+                                (*m_datCoeBlkZigZag)[idxChn][idxZigZag] = (*m_datCoeMb)[idxChn][true_idxY][true_idxX];
                                 idxZigZag++;
                             }
                         }
@@ -155,6 +150,31 @@ void JPG_H_C::procCore()
             }
         }
     }
+}
+
+// procCorePrePractice
+int JPG_H_C::procCorePrePractice(int idxChn)
+{
+    // INPUT
+    // m_datCoeZigZag: value of the    coefficient data of the current  block in zig-zag order
+    // m_datCoeDcPrev: value of the DC coefficient data of the previous block
+
+    // OUTPUT
+    // m_datSymBol: value of symbol   data of the current block
+    // m_datRes   : value of residual data of the current block
+}
+
+// procCoreEnc
+void JPG_H_C::procCoreEncPractice(int idxChn, int numRle)
+{
+    // INPUT
+    // m_datSymBol   : value of symbol   data of the current block
+    // m_datRes      : value of residual data of the current block
+    // m_sizPrefixLut: size  of prefix   data in the LUT for Huffman codec
+    // m_sizPrefixLut: value of prefix   data in the LUT for Huffman codec
+
+    // OUTPUT
+    // call addBody(datBit, numBit) in for loop;
 }
 
 // procPost

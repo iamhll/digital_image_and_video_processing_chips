@@ -13,27 +13,26 @@
 
 
 //*** FUNCTION *****************************************************************
-// procPrev
+// procPrevIni
 void JPG_H_C::procPrevIni()
 {
-    memset(*m_numBitDict, 0, sizeof(*m_numBitDict));
-    memset(*m_datBitDict, 0, sizeof(*m_datBitDict));
-    for (int idxCoeType = 0; idxCoeType < (int)jpg_enmCoe_t::NUMB; ++idxCoeType) {
+    memset(*m_sizPrefixLut, 0, sizeof(*m_sizPrefixLut));
+    memset(*m_datPrefixLut, 0, sizeof(*m_datPrefixLut));
+    for (int enmCoe = 0; enmCoe < (int)jpg_enmCoe_t::NUMB; ++enmCoe) {
         for (int idxLaC = 0; idxLaC < m_cfg->numLaC; ++idxLaC) {
-            int idxSymbolDht = 0;
-            int datBitTemp   = 0;
-            for (int idxLengthDht = 0; idxLengthDht < JPG_H_C_SIZE_CODE_MAX; ++idxLengthDht) {
-                int nBits        = idxLengthDht + 1;
-                int numSymbol    = jpg_m_numSymbolDht[idxCoeType][idxLaC][idxLengthDht];
-                int numSymbolcnt = 0;
-                for (numSymbolcnt = 0;numSymbolcnt < numSymbol; ++numSymbolcnt) {
-                    int enmCoeCat = jpg_m_datSymbolDht[idxCoeType][idxLaC][idxSymbolDht];
-                    (*m_numBitDict)[idxCoeType][idxLaC][enmCoeCat] = nBits;
-                    (*m_datBitDict)[idxCoeType][idxLaC][enmCoeCat] = datBitTemp;
-                    datBitTemp++;
-                    idxSymbolDht++;
+            int idxSymbol = 0;
+            int datPrefix = 0;
+            for (int idxDht = 0; idxDht < JPG_H_C_SIZE_DHT_MAX; ++idxDht) {
+                int sizPrefix    = idxDht + 1;
+                int numSymbolSub = jpg_m_numSymbolDht[enmCoe][idxLaC][idxDht];
+                for (int idxSymbolSub = 0; idxSymbolSub < numSymbolSub; ++idxSymbolSub) {
+                    int datSymbol = jpg_m_datSymbolDht[enmCoe][idxLaC][idxSymbol];
+                    (*m_sizPrefixLut)[enmCoe][idxLaC][datSymbol] = sizPrefix;
+                    (*m_datPrefixLut)[enmCoe][idxLaC][datSymbol] = datPrefix;
+                    datPrefix++;
+                    idxSymbol++;
                 }
-                datBitTemp = datBitTemp << 1;
+                datPrefix = datPrefix << 1;
             }
         }
     }

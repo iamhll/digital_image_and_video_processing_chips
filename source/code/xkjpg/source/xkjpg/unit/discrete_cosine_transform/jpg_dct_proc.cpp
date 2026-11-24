@@ -87,6 +87,34 @@ void JPG_DCT::procCore()
         procCoreMbBt();
 }
 
+// procCoreMbFtPractice
+void JPG_DCT::procCoreMbFtPractice()
+{
+    // INPUT
+    // m_cfg->numChn  : number     of  channel (Y, U, V)
+    // m_cfg->enmProc : enumerator for process (software, hardware)
+    // m_true_datOriMb: value      of  the original    data of  the current MB
+    // m_datCoeTsf08  : value      of  the coefficient data for DCT
+    // m_datCoeQtzInv : value      of  the coefficient data for inverse quantization
+
+    // OUTPUT
+    // m_datCoeMb: value of the coefficient results of the current MB
+}
+
+// procCoreMbBtPractice
+void JPG_DCT::procCoreMbBtPractice()
+{
+    // INPUT
+    // m_cfg->numChn : number     of  channel
+    // m_cfg->enmProc: enumerator for process
+    // m_datCoeMb    : value      of  the coefficient results of  the current MB
+    // m_datCoeTsf08 : value      of  the coefficient data    for DCT
+    // m_datCoeQtz   : value      of  the coefficient data    for quantization
+
+    // OUTPUT
+    // m_true_datRecMb: value of the reconstructed data of the current MB
+}
+
 // procPost
 void JPG_DCT::procPost()
 {

@@ -20,7 +20,7 @@
         #define JPG_H_C_NUMB_SYMBOL_MAX    JPG_H_C_DATA_SYMBOL_MAX    ///< maximum number of symbols
 
     // SIZE
-        #define JPG_H_C_SIZE_CODE_MAX    16    ///< maximum size of huffman codes
+        #define JPG_H_C_SIZE_DHT_MAX    16    ///< maximum size of define huffman table
 
     // DATA
         #define JPG_H_C_DATA_SYMBOL_WD         (JPG_H_C_DATA_SYMBOL_SIZ_WD    \
@@ -49,21 +49,21 @@ public:
         JPG_UNIT *m_dct;
 
     // pixel (coe)
-        ///                        the result coefficients in zigzag order
-        ///                        [block channel][sequence index  ]
-        jpg_coe_t (*m_datCoeZigZag)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
+        ///                           value of the coefficient data of the current block in zig-zag order
+        ///                           [channel      ][index           ]
+        jpg_coe_t (*m_datCoeBlkZigZag)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
 
-        ///                     DC coefficient data of previous block
+        ///                     value of the DC coefficient data of the previous block
         ///                     [block channel]
         jpg_coe_t m_datCoeDcPrev[JPG_NUMB_CHN ];
 
-        ///                   the enumerator(catefories) of coefficients after DPCM(DC) & RLE(AC)
-        ///                   [block channel][category index  ]
-        uint8_t (*m_enmCoeRle)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
+        ///                      value of the symbol data of the current block
+        ///                      [channel     ][index           ]
+        uint8_t (*m_datSymbolBlk)[JPG_NUMB_CHN][JPG_NUMB_PXL_BLK];
 
-        ///                     the value of coefficients after DPCM(DC) & RLE(AC)
-        ///                     [block channel][category index  ]
-        jpg_coe_t (*m_datCoeRle)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
+        ///                     value of the residual data of the current block
+        ///                     [channel     ][index           ]
+        jpg_coe_t (*m_datResBlk)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
 
     // pixel (rbs, fbs)
         // byte number of one frame's                    pixel data after  rbsp packing, updated for each frame
@@ -77,20 +77,20 @@ public:
         uint8_t *m_datFbsFrame;
 
     // information (qtz)
-        ///                        the quantization coefficients in zigzag order
-        ///                        [luma / chroma][sequence index  ]
+        ///                        quantization coefficient data of one block in zigzag order
+        ///                        [channel      ][index           ]
         jpg_coe_t (*m_datCoeQtz)   [JPG_NUMB_LAC ][JPG_NUMB_PXL_BLK];
-        ///                        [luma / chroma][sequence index  ]
+        ///                        [channel      ][sequence index  ]
         jpg_coe_t (*m_datCoeQtzInv)[JPG_NUMB_LAC ][JPG_NUMB_PXL_BLK];
 
     // information (dict)
-        ///                     number of bits of huffman encoder
-        ///                     [AC/DC                  ][lac         ][symbol value           ]
-        uint16_t (*m_numBitDict)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
+        ///                       size  of the prefix data in the LUT for huffman codec
+        ///                       [AC/DC                  ][LaC         ][symbol                 ]
+        uint16_t (*m_sizPrefixLut)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
 
-        ///                     value of codes of huffman encoder
-        ///                     [AC/DC                  ][lac         ][symbol value           ]
-        uint16_t (*m_datBitDict)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
+        ///                       value of the prefix data in the LUT for huffman codec
+        ///                       [AC/DC                  ][LaC         ][symbol                 ]
+        uint16_t (*m_datPrefixLut)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
 
 
 //--- PRIVATE FUNCTION -----------------
@@ -100,10 +100,13 @@ private:
 
     // proc
         virtual void procPrev();
-                void procPrevIni();
+                void procPrevIni        ();
+                void procPrevIniPractice();
         virtual void procCore();
-                int  procCorePre(int idxChn);
-                void procCoreEnc(int idxChn, int numCoeRle);
+                int  procCorePre        (int idxChn);
+                int  procCorePrePractice(int idxChn);
+                void procCoreEnc        (int idxChn, int numCoeRle);
+                void procCoreEncPractice(int idxChn, int numCoeRle);
         virtual void procPost();
 
     // dump
@@ -112,8 +115,8 @@ private:
         void dumpDatRbsFrame(); bool m_dumpDatRbsFrameFlg = 0; FILE *m_dumpDatRbsFrameFpt;
 
         void dumpDatCoeQtzInv(int idxLaC); bool m_dumpDatCoeQtzInvFlg[2] = {0}; FILE *m_dumpDatCoeQtzInvFpt[2];
-        void dumpNumBitDict(int enmCoe, int idxLaC); bool m_dumpNumBitDictFlg[4] = {0}; FILE *m_dumpNumBitDictFpt[4];
-        void dumpDatBitDict(int enmCoe, int idxLaC); bool m_dumpDatBitDictFlg[4] = {0}; FILE *m_dumpDatBitDictFpt[4];
+        void dumpSizPrefixLut(int enmCoe, int idxLaC); bool m_dumpSizPrefixLutFlg[4] = {0}; FILE *m_dumpSizPrefixLutFpt[4];
+        void dumpDatPrefixLut(int enmCoe, int idxLaC); bool m_dumpDatPrefixLutFlg[4] = {0}; FILE *m_dumpDatPrefixLutFpt[4];
 
     // tool (header)
         void addHeader();

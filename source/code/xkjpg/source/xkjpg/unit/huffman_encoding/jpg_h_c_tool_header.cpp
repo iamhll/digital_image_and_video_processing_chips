@@ -52,7 +52,7 @@ void JPG_H_C::addHeaderDht()
     }
 
     setDat16(2
-        +    (1 + JPG_H_C_SIZE_CODE_MAX) * (int)jpg_enmCoe_t::NUMB * m_cfg->numLaC
+        +    (1 + JPG_H_C_SIZE_DHT_MAX) * (int)jpg_enmCoe_t::NUMB * m_cfg->numLaC
         +    sizDht
     );    // length: 2 + 4 idx + 16 * 4 + sizDht
 
@@ -60,7 +60,7 @@ void JPG_H_C::addHeaderDht()
         for (int idxLaC = 0; idxLaC < m_cfg->numLaC; ++idxLaC) {
             setDat8((idxEnmCoe << 4) + idxLaC);                                    // idx
             int numSymbDht = 0;
-            for(int lenSymbol = 0; lenSymbol < JPG_H_C_SIZE_CODE_MAX; lenSymbol++) {
+            for(int lenSymbol = 0; lenSymbol < JPG_H_C_SIZE_DHT_MAX; lenSymbol++) {
                 setDat8(jpg_m_numSymbolDht[idxEnmCoe][idxLaC][lenSymbol]);
                 numSymbDht += jpg_m_numSymbolDht[idxEnmCoe][idxLaC][lenSymbol];    // num
             }

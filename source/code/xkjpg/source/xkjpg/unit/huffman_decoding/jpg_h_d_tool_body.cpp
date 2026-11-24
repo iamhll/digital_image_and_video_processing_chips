@@ -68,14 +68,14 @@ void JPG_H_D::decBody(int idxChn, int idxSubX, int idxSubY)
         for (int idxLengthDht = 0; idxLengthDht < JPG_H_D_SIZE_CODE_MAX; ++idxLengthDht) {
             int nBits = idxLengthDht + 1;
             uint32_t datCodeTemp = datBitTemp >> (JPG_H_D_SIZE_SHIFTER_THRESH - nBits);
-            if (datCodeTemp < (*m_datBitDictThresh)[(int)enmCoe][idxLaC][idxLengthDht]) {
+            if (datCodeTemp < (*m_datPreLutThresh)[(int)enmCoe][idxLaC][idxLengthDht]) {
                 int idxPick = datCodeTemp - (datCodeThreshPrev << 1) + idxCodeThreshPrev;
                 datCategory    = jpg_m_datSymbolDht[(int)enmCoe][idxLaC][idxPick];
                 sizHuffmanCode = nBits;
                 datHuffmanCode = datCodeTemp;
                 break;
             }
-            datCodeThreshPrev = (*m_datBitDictThresh)[(int)enmCoe][idxLaC][idxLengthDht];
+            datCodeThreshPrev = (*m_datPreLutThresh)[(int)enmCoe][idxLaC][idxLengthDht];
             idxCodeThreshPrev = (*m_idxBitDictThresh)[(int)enmCoe][idxLaC][idxLengthDht];
         }
     }

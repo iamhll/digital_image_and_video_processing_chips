@@ -102,11 +102,11 @@ int idxLaC
     }
 }
 
-// dumpNumBitDict
-void JPG_H_C::dumpNumBitDict(
+// dumpNumBitLut
+void JPG_H_C::dumpSizPrefixLut(
 int enmCoe, int idxLaC
 ) {
-    string strObj = "numBitDict";
+    string strObj = "sizPrefixLut";
     string strIdx0[2] = {"DC","AC"};
     string strIdx1[2] = {"LU","CH"};
     string strIdx = strIdx0[enmCoe] + "_" + strIdx1[idxLaC];
@@ -116,20 +116,20 @@ int enmCoe, int idxLaC
     string strFmt = "%x";
     int    siz    = JPG_H_C_NUMB_SYMBOL_MAX;
     for (int i = 0; i < siz; ++i) {
-        JPG_FUNC_DUMP_D_0(m_dumpNumBitDictFlg[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
-            ,             m_dumpNumBitDictFpt[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
+        JPG_FUNC_DUMP_D_0(m_dumpSizPrefixLutFlg[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
+            ,             m_dumpSizPrefixLutFpt[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
             ,             strObj, strIdx, strTyp, strPst
-            ,             (*m_numBitDict)[enmCoe][idxLaC][i]
+            ,             (*m_sizPrefixLut)[enmCoe][idxLaC][i]
             ,             datMsk, strFmt
         );
     }
 }
 
-// dumpDatBitDict
-void JPG_H_C::dumpDatBitDict(
+// dumpDatPrefixLut
+void JPG_H_C::dumpDatPrefixLut(
 int enmCoe, int idxLaC
 ) {
-    string strObj = "datBitDict";
+    string strObj = "datPrefixLut";
     string strIdx0[2] = {"DC","AC"};
     string strIdx1[2] = {"LU","CH"};
     string strIdx = strIdx0[enmCoe] + "_" + strIdx1[idxLaC];
@@ -139,10 +139,10 @@ int enmCoe, int idxLaC
     string strFmt = "%04x";
     int    siz    = JPG_H_C_NUMB_SYMBOL_MAX;
     for (int i = 0; i < siz; ++i) {
-        JPG_FUNC_DUMP_D_0(m_dumpDatBitDictFlg[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
-            ,             m_dumpDatBitDictFpt[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
+        JPG_FUNC_DUMP_D_0(m_dumpDatPrefixLutFlg[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
+            ,             m_dumpDatPrefixLutFpt[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
             ,             strObj, strIdx, strTyp, strPst
-            ,             (*m_datBitDict)[enmCoe][idxLaC][i]
+            ,             (*m_datPrefixLut)[enmCoe][idxLaC][i]
             ,             datMsk, strFmt
         );
     }

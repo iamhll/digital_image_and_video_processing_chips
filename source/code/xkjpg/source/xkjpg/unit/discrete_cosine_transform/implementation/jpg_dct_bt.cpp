@@ -34,7 +34,7 @@ void JPG_DCT::procCoreMbBt()
                         for (int idxM = 0; idxM < JPG_SIZE_BLK; ++idxM) {
                             datCoeBT1D[idxX][idxY] += (*m_datCoeTsf08)[idxM][idxX]
                                 *                     (*m_datCoeMb)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxM]
-                                *                      jpg_m_datCoeQtz[idxLaC][idxY][idxM]
+                                *                     jpg_m_datCoeQtz[idxLaC][idxY][idxM]
                             ;
                         }
                         if (m_cfg->enmProc == (int)jpg_enmProc_t::HARDWARE)

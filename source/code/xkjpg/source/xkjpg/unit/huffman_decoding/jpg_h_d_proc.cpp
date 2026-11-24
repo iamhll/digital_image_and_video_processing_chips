@@ -60,7 +60,7 @@ void JPG_H_D::procPrev()
         }
 
         // create huffman table
-        memset(*m_datBitDictThresh, 0, sizeof(*m_datBitDictThresh));
+        memset(*m_datPreLutThresh , 0, sizeof(*m_datPreLutThresh ));
         memset(*m_idxBitDictThresh, 0, sizeof(*m_idxBitDictThresh));
         for (int idxCoeType = 0; idxCoeType < (int)jpg_enmCoe_t::NUMB; ++idxCoeType) {
             for (int idxLaC = 0; idxLaC < m_cfg->numLaC; ++idxLaC) {
@@ -69,7 +69,7 @@ void JPG_H_D::procPrev()
                 for (int idxLengthDht = 0; idxLengthDht < JPG_H_D_SIZE_CODE_MAX; ++idxLengthDht) {
                     datBitTemp += jpg_m_numSymbolDht[idxCoeType][idxLaC][idxLengthDht];
                     idxSymbolDht += jpg_m_numSymbolDht[idxCoeType][idxLaC][idxLengthDht];
-                    (*m_datBitDictThresh)[idxCoeType][idxLaC][idxLengthDht] = datBitTemp;
+                    (*m_datPreLutThresh )[idxCoeType][idxLaC][idxLengthDht] = datBitTemp  ;
                     (*m_idxBitDictThresh)[idxCoeType][idxLaC][idxLengthDht] = idxSymbolDht;
                     datBitTemp = datBitTemp << 1;
                 }
@@ -81,7 +81,7 @@ void JPG_H_D::procPrev()
         m_sizShifter  = 0;
 
         // dumpDatCoeQtz
-        // dumpDatBitDictThresh, dumpIdxBitDictThresh
+        // dumpDatPrefixLutThresh, dumpIdxBitDictThresh
         if (   (jpg_enmDump_t)m_cfg->enmDump    >= jpg_enmDump_t::INOUT
             || (jpg_enmDump_t)m_cfg->itfEnmDump >= jpg_enmDump_t::INOUT
         ) {
@@ -90,7 +90,7 @@ void JPG_H_D::procPrev()
             }
             for (int enmCoe = 0; enmCoe < (int)jpg_enmCoe_t::NUMB; ++enmCoe) {
                 for (int idxLaC = 0; idxLaC < JPG_NUMB_LAC; ++idxLaC) {
-                    dumpDatBitDictThresh(enmCoe,idxLaC);
+                    dumpDatPrefixLutThresh(enmCoe,idxLaC);
                     dumpIdxBitDictThresh(enmCoe,idxLaC);
                 }
             }

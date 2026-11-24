@@ -30,9 +30,9 @@ JPG_H_D::JPG_H_D()
     memset(*m_datCoeQtzInv, 0, sizeof(*m_datCoeQtzInv));
 
     // information (huffman decode)
-    m_datBitDictThresh = (uint16_t (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX])
+    m_datPreLutThresh = (uint16_t (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX])
         new               uint16_t    [(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX];
-    memset(*m_datBitDictThresh, 0, sizeof(*m_datBitDictThresh));
+    memset(*m_datPreLutThresh, 0, sizeof(*m_datPreLutThresh));
     m_idxBitDictThresh = (int (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX])
         new               int    [(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX];
     memset(*m_idxBitDictThresh, 0, sizeof(*m_idxBitDictThresh));
@@ -51,7 +51,7 @@ JPG_H_D::~JPG_H_D()
     delete[] m_datCoeQtzInv;
 
     // information (huffman decode)
-    delete[] m_datBitDictThresh;
+    delete[] m_datPreLutThresh;
     delete[] m_idxBitDictThresh;
 }
 

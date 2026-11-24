@@ -20,16 +20,16 @@ JPG_H_C::JPG_H_C()
     m_strTag = "JPG_H_C";
 
     // pixel (coe)
-    m_datCoeZigZag = (jpg_coe_t (*)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK])
-        new           jpg_coe_t    [JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
-    memset(*m_datCoeZigZag, 0, sizeof(*m_datCoeZigZag));
+    m_datCoeBlkZigZag = (jpg_coe_t (*)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK])
+        new              jpg_coe_t    [JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
+    memset(*m_datCoeBlkZigZag, 0, sizeof(*m_datCoeBlkZigZag));
 
-    m_enmCoeRle = (uint8_t   (*)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK])
-        new        uint8_t      [JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
-    m_datCoeRle = (jpg_coe_t (*)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK])
-        new        jpg_coe_t    [JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
-    memset(*m_enmCoeRle, 0, sizeof(*m_enmCoeRle));
-    memset(*m_datCoeRle, 0, sizeof(*m_datCoeRle));
+    m_datSymbolBlk = (uint8_t   (*)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK])
+        new           uint8_t      [JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
+    m_datResBlk    = (jpg_coe_t (*)[JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK])
+        new           jpg_coe_t    [JPG_NUMB_CHN ][JPG_NUMB_PXL_BLK];
+    memset(*m_datSymbolBlk, 0, sizeof(*m_datSymbolBlk));
+    memset(*m_datResBlk   , 0, sizeof(*m_datResBlk   ));
 
     // information (qtz)
     m_datCoeQtz = (jpg_coe_t (*)[JPG_NUMB_LAC ][JPG_NUMB_PXL_BLK])
@@ -40,12 +40,12 @@ JPG_H_C::JPG_H_C()
     memset(*m_datCoeQtzInv, 0, sizeof(*m_datCoeQtzInv));
 
     // information (dict)
-    m_numBitDict = (uint16_t (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX])
-        new         uint16_t    [(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
-    m_datBitDict = (uint16_t (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX])
-        new         uint16_t    [(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
-    memset(*m_numBitDict, 0, sizeof(*m_numBitDict));
-    memset(*m_datBitDict, 0, sizeof(*m_datBitDict));
+    m_sizPrefixLut = (uint16_t (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX])
+        new           uint16_t    [(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
+    m_datPrefixLut = (uint16_t (*)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX])
+        new           uint16_t    [(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_C_NUMB_SYMBOL_MAX];
+    memset(*m_sizPrefixLut, 0, sizeof(*m_sizPrefixLut));
+    memset(*m_datPrefixLut, 0, sizeof(*m_datPrefixLut));
 }
 
 // ~JPG_H_C
@@ -55,17 +55,17 @@ JPG_H_C::~JPG_H_C()
     //m_h_c_to_hm.destroy();
 
     // pixel (coe)
-    delete[] m_datCoeZigZag;
-    delete[] m_enmCoeRle;
-    delete[] m_datCoeRle;
+    delete[] m_datCoeBlkZigZag;
+    delete[] m_datSymbolBlk;
+    delete[] m_datResBlk;
 
     // information (qtz)
     delete[] m_datCoeQtz;
     delete[] m_datCoeQtzInv;
 
-    // information (dict)
-    delete[] m_numBitDict;
-    delete[] m_datBitDict;
+    // information (lut)
+    delete[] m_sizPrefixLut;
+    delete[] m_datPrefixLut;
 }
 
 // connect

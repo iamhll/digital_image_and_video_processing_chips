@@ -14,8 +14,8 @@
 
 //*** FUNCTION *****************************************************************
 // add bits to the encode buffer by bytes
-// input  : datBit, numBit
-// output : m_datRbsFrame, m_numBitFrame
+// input : datBit, numBit
+// output: m_datRbsFrame, m_numBitFrame
 void JPG_H_C::addBody(int datBit, int numBit)
 {
     // variables

@@ -37,13 +37,13 @@ JPG_DCT::JPG_DCT()
     memset(*m_true_datRecMb, 0, sizeof(*m_true_datRecMb));
 
     // transformation (tsf)
-    m_datCoeTsf08 =  (double   (*)[JPG_SIZE_BLK][JPG_SIZE_BLK])
-        new           double      [JPG_SIZE_BLK][JPG_SIZE_BLK];
+    m_datCoeTsf08 =  (double (*)[JPG_SIZE_BLK][JPG_SIZE_BLK])
+        new           double    [JPG_SIZE_BLK][JPG_SIZE_BLK];
     memset(*m_datCoeTsf08, 0, sizeof(*m_datCoeTsf08));
 
     // transformation (qtz)
-    m_datCoeQtzInv = (double   (*)[JPG_NUMB_CHN][JPG_SIZE_BLK][JPG_SIZE_BLK])
-        new           double      [JPG_NUMB_CHN][JPG_SIZE_BLK][JPG_SIZE_BLK];
+    m_datCoeQtzInv = (double (*)[JPG_NUMB_CHN][JPG_SIZE_BLK][JPG_SIZE_BLK])
+        new           double    [JPG_NUMB_CHN][JPG_SIZE_BLK][JPG_SIZE_BLK];
     memset(*m_datCoeQtzInv, 0, sizeof(*m_datCoeQtzInv));
 }
 
@@ -69,7 +69,7 @@ jpg_cfg_t &cfg, JPG_FTH &fth, JPG_DMP &dmp, JPG_UNIT &h_d)
     JPG_UNIT::connect(cfg, fth, dmp);
 
     // other modules
-    m_h_d         = &h_d;
+    m_h_d = &h_d;
 
     // other configurations
     m_cfgFlgProc =                m_cfg->dctFlgProc;

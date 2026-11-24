@@ -42,8 +42,8 @@ int idxLaC
     }
 }
 
-// dumpNumBitDict
-void JPG_H_D::dumpDatBitDictThresh(
+// dumpNumBitLut
+void JPG_H_D::dumpDatPrefixLutThresh(
 int enmCoe, int idxLaC
 ) {
     string strObj = "datBitDictThresh";
@@ -56,16 +56,16 @@ int enmCoe, int idxLaC
     string strFmt = "%x";
     int    siz    = JPG_H_D_SIZE_CODE_MAX;
     for (int i = 0; i < siz; ++i) {
-        JPG_FUNC_DUMP_D_0(m_dumpDatBitDictThreshFlg[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
-            ,             m_dumpDatBitDictThreshFpt[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
+        JPG_FUNC_DUMP_D_0(m_dumpDatPrefixLutThreshFlg[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
+            ,             m_dumpDatPrefixLutThreshFpt[idxLaC + enmCoe * (int)jpg_enmCoe_t::NUMB]
             ,             strObj, strIdx, strTyp, strPst
-            ,             (*m_datBitDictThresh)[enmCoe][idxLaC][i]
+            ,             (*m_datPreLutThresh)[enmCoe][idxLaC][i]
             ,             datMsk, strFmt
         );
     }
 }
 
-// dumpDatBitDict
+// dumpDatPrefixLut
 void JPG_H_D::dumpIdxBitDictThresh(
 int enmCoe, int idxLaC
 ) {

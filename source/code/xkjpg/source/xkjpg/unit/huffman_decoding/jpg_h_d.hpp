@@ -59,7 +59,7 @@ private:
     // information (decoder)
         int      m_numPxlBlk;
 
-        ///                        the quantized coefficients in zig-zag order
+        ///                        value of the coefficient results of the current block in zig-zag order
         ///                        [category index  ]
         jpg_coe_t (*m_datCoeZigZag)[JPG_NUMB_PXL_BLK];
 
@@ -70,13 +70,13 @@ private:
         int      m_sizShifter;
 
     // information (qtz)
-        ///                        the quantization coefficients in zigzag order
+        ///                        value of the quantization coefficients in zigzag order
         jpg_coe_t (*m_datCoeQtzInv)[JPG_NUMB_LAC ][JPG_NUMB_PXL_BLK];
 
     // information (dict)
-        ///                           threshold value of codes of huffman encoder
-        ///                           [AC/DC                  ][lac         ][code length          ]
-        uint16_t (*m_datBitDictThresh)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX];
+        ///                          threshold value of codes of huffman encoder
+        ///                          [AC/DC                  ][lac         ][code length          ]
+        uint16_t (*m_datPreLutThresh)[(int)jpg_enmCoe_t::NUMB][JPG_NUMB_LAC][JPG_H_D_SIZE_CODE_MAX];
 
         ///                           threshold index of codes of huffman encoder
         ///                           [AC/DC                  ][lac         ][code length          ]
@@ -101,7 +101,7 @@ private:
         void dumpFile();
 
         void dumpDatCoeQtz(int idxLaC); bool m_dumpDatCoeQtzFlg[2] = {0}; FILE *m_dumpDatCoeQtzFpt[2];
-        void dumpDatBitDictThresh(int enmCoe, int idxLaC); bool m_dumpDatBitDictThreshFlg[4] = {0}; FILE *m_dumpDatBitDictThreshFpt[4];
+        void dumpDatPrefixLutThresh(int enmCoe, int idxLaC); bool m_dumpDatPrefixLutThreshFlg[4] = {0}; FILE *m_dumpDatPrefixLutThreshFpt[4];
         void dumpIdxBitDictThresh(int enmCoe, int idxLaC); bool m_dumpIdxBitDictThreshFlg[4] = {0}; FILE *m_dumpIdxBitDictThreshFpt[4];
 
     // tool (body)
