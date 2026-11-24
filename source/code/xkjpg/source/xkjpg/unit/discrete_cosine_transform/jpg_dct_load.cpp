@@ -21,7 +21,7 @@ void JPG_DCT::loadPipe()
 
     // other module
     if ((jpg_enmModRun_t)m_cfg->enmModRun == jpg_enmModRun_t::DEC) {
-        m_h_d->cpyCoeMcu(*m_datCoeMcu);
+        m_h_d->cpyCoeMb(*m_datCoeMb);
     }
 }
 

@@ -16,61 +16,61 @@
 // dumpFile
 void JPG_UNIT::dumpFile()
 {
-    // dumpDatOriMcu
+    // dumpDatOriMb
     if (   ((jpg_enmDump_t)m_cfg->dctEnmDump >= jpg_enmDump_t::INOUT && m_strTag == "JPG_DCT")
     ) {
         for (int idxChn = 0; idxChn < m_cfg->numChn; ++idxChn)
-            dumpDatOriMcu(idxChn);
+            dumpDatOriMb(idxChn);
     }
 
-    // dumpDatCoeMcu
+    // dumpDatCoeMb
     if (   ((jpg_enmDump_t)m_cfg->dctEnmDump >= jpg_enmDump_t::INOUT && m_strTag == "JPG_DCT")
     ) {
         for (int idxChn = 0; idxChn < m_cfg->numChn; ++idxChn)
-            dumpDatCoeMcu(idxChn);
+            dumpDatCoeMb(idxChn);
     }
 }
 
-// dumpDatOriMcu
-void JPG_UNIT::dumpDatOriMcu(
+// dumpDatOriMb
+void JPG_UNIT::dumpDatOriMb(
 int idxChn)
 {
-    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
-    string strObj    = "datOriMcu";
+    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
+    string strObj    = "datOriMb";
     string strIdx[3] = {"Y", "U", "V"};
     string strTyp    = "S0I8F0";
     string strPst    = "dat";
     int    datMsk    = 0xff;
     string strFmt    = "%02x";
-    int    siz       = (m_cfg->sizMcu >> datShf);
+    int    siz       = (m_cfg->sizMb >> datShf);
     int    idxDlt    = 1;
-    JPG_FUNC_DUMP_D_2(m_dumpDatOriMcuFlg[idxChn]
-        ,             m_dumpDatOriMcuFpt[idxChn]
+    JPG_FUNC_DUMP_D_2(m_dumpDatOriMbFlg[idxChn]
+        ,             m_dumpDatOriMbFpt[idxChn]
         ,             strObj, strIdx[idxChn], strTyp, strPst
-        ,             (*m_datOriMcu)[idxChn]
+        ,             (*m_datOriMb)[idxChn]
         ,             datMsk, strFmt
         ,             siz, idxDlt
         ,             siz, idxDlt
     );
 }
 
-// dumpDatCoeMcu
-void JPG_UNIT::dumpDatCoeMcu(
+// dumpDatCoeMb
+void JPG_UNIT::dumpDatCoeMb(
 int idxChn)
 {
-    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
-    string strObj    = "datCoeMcu";
+    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
+    string strObj    = "datCoeMb";
     string strIdx[3] = {"Y", "U", "V"};
     string strTyp    = "S0I8F0";
     string strPst    = "dat";
     int    datMsk    = 0xff;
     string strFmt    = "%02x";
-    int    siz       = (m_cfg->sizMcu >> datShf);
+    int    siz       = (m_cfg->sizMb >> datShf);
     int    idxDlt    = 1;
-    JPG_FUNC_DUMP_D_2(m_dumpDatCoeMcuFlg[idxChn]
-        ,             m_dumpDatCoeMcuFpt[idxChn]
+    JPG_FUNC_DUMP_D_2(m_dumpDatCoeMbFlg[idxChn]
+        ,             m_dumpDatCoeMbFpt[idxChn]
         ,             strObj, strIdx[idxChn], strTyp, strPst
-        ,             (*m_datCoeMcu)[idxChn]
+        ,             (*m_datCoeMb)[idxChn]
         ,             datMsk, strFmt
         ,             siz, idxDlt
         ,             siz, idxDlt

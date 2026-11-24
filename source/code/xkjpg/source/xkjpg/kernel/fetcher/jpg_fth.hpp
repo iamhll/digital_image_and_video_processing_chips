@@ -31,7 +31,7 @@ public:
         );
 
     // copy
-        void cpyDatOriMcu(jpg_pxl_t dat[JPG_SIZE_MCU][JPG_SIZE_MCU], const jpg_cfg_t &cfg, int idxChn);
+        void cpyDatOriMb(jpg_pxl_t dat[JPG_SIZE_MB][JPG_SIZE_MB], const jpg_cfg_t &cfg, int idxChn);
 };
 
 #endif /* __JPG_FTH_HPP__ */

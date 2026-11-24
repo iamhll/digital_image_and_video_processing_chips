@@ -42,14 +42,14 @@ void JPG_DCT::procPrev()
                     int idxLaC = idxChn == 0 ? 0 : 1;
                     (*m_datCoeQtzInv)[idxChn][idxY][idxX] = 1.0 / jpg_m_datCoeQtz[idxLaC][idxY][idxX];
                     if (m_cfg->enmProc == (int)jpg_enmProc_t::HARDWARE)
-                        (*m_datCoeQtzInv)[idxChn][idxY][idxX] = jpg_getDatRound((*m_datCoeQtzInv)[idxChn][idxY][idxX], JPG_DATA_QTZ_FRC_WD);
+                        (*m_datCoeQtzInv)[idxChn][idxY][idxX] = jpg_getDatRound((*m_datCoeQtzInv)[idxChn][idxY][idxX], JPG_DATA_QTZ_FRAC_WD);
                 }
             }
         }
     }
 
     //// for the first mcu in each frame
-    //if (m_cfg->idxMcuX == 0 && m_cfg->idxMcuY == 0) {
+    //if (m_cfg->idxMbX == 0 && m_cfg->idxMbY == 0) {
     //    //...
     //}
 
@@ -58,17 +58,17 @@ void JPG_DCT::procPrev()
         // upscale
         switch ((jpg_enmFormat_t)m_cfg->enmFormat) {
         case jpg_enmFormat_t::YUV420:
-            memcpy(*m_true_datOriMcu, *m_datOriMcu, sizeof(*m_datOriMcu));
+            memcpy(*m_true_datOriMb, *m_datOriMb, sizeof(*m_datOriMb));
         break;
         case jpg_enmFormat_t::YUV422:
             for (int idxChn = 0; idxChn < JPG_NUMB_CHN; ++idxChn) {
                 if (idxChn == 0) {
-                    memcpy(&(*m_true_datOriMcu)[idxChn], &(*m_datOriMcu)[idxChn], sizeof((*m_datOriMcu)[idxChn]));
+                    memcpy(&(*m_true_datOriMb)[idxChn], &(*m_datOriMb)[idxChn], sizeof((*m_datOriMb)[idxChn]));
                 }
                 else {
                     for (int idxY = 0; idxY < JPG_SIZE_BLK; ++idxY) {
-                        memcpy(&(*m_true_datOriMcu)[idxChn][(idxY << 1)    ], &(*m_datOriMcu)[idxChn][idxY], sizeof((*m_datOriMcu)[idxChn][idxY]));
-                        memcpy(&(*m_true_datOriMcu)[idxChn][(idxY << 1) + 1], &(*m_datOriMcu)[idxChn][idxY], sizeof((*m_datOriMcu)[idxChn][idxY]));
+                        memcpy(&(*m_true_datOriMb)[idxChn][(idxY << 1)    ], &(*m_datOriMb)[idxChn][idxY], sizeof((*m_datOriMb)[idxChn][idxY]));
+                        memcpy(&(*m_true_datOriMb)[idxChn][(idxY << 1) + 1], &(*m_datOriMb)[idxChn][idxY], sizeof((*m_datOriMb)[idxChn][idxY]));
                     }
                 }
             }
@@ -82,9 +82,9 @@ void JPG_DCT::procCore()
 {
     // mcu entry
     if ((jpg_enmModRun_t)m_cfg->enmModRun == jpg_enmModRun_t::ENC) {
-        procCoreMcuFT();
+        procCoreMbFt();
     }
-        procCoreMcuBT();
+        procCoreMbBt();
 }
 
 // procPost
@@ -103,7 +103,7 @@ void JPG_DCT::procPost()
     //}
 
     //// for the first mcu in each frame
-    //if (m_cfg->idxMcuX == 0 && m_cfg->idxMcuY == 0) {
+    //if (m_cfg->idxMbX == 0 && m_cfg->idxMbY == 0) {
     //    //...
     //}
 
@@ -112,16 +112,16 @@ void JPG_DCT::procPost()
         // downscale
         switch ((jpg_enmFormat_t)m_cfg->enmFormat) {
         case jpg_enmFormat_t::YUV420:
-            memcpy(*m_datRecMcu, *m_true_datRecMcu, sizeof(*m_datRecMcu));
+            memcpy(*m_datRecMb, *m_true_datRecMb, sizeof(*m_datRecMb));
         break;
         case jpg_enmFormat_t::YUV422:
             for (int idxChn = 0; idxChn < JPG_NUMB_CHN; ++idxChn) {
                 if (idxChn == 0) {
-                    memcpy(&(*m_datRecMcu)[idxChn], &(*m_true_datRecMcu)[idxChn], sizeof((*m_datRecMcu)[idxChn]));
+                    memcpy(&(*m_datRecMb)[idxChn], &(*m_true_datRecMb)[idxChn], sizeof((*m_datRecMb)[idxChn]));
                 }
                 else {
                     for (int idxY = 0; idxY < JPG_SIZE_BLK; ++idxY) {
-                        memcpy(&(*m_datRecMcu)[idxChn][idxY], &(*m_true_datRecMcu)[idxChn][idxY << 1], sizeof((*m_datRecMcu)[idxChn][idxY]));
+                        memcpy(&(*m_datRecMb)[idxChn][idxY], &(*m_true_datRecMb)[idxChn][idxY << 1], sizeof((*m_datRecMb)[idxChn][idxY]));
                     }
                 }
             }
@@ -129,6 +129,6 @@ void JPG_DCT::procPost()
         }
 
         // dump
-        m_dmp->setDatRecFrame(*m_cfg, *m_datRecMcu);
+        m_dmp->setDatRecFrame(*m_cfg, *m_datRecMb);
     }
 }

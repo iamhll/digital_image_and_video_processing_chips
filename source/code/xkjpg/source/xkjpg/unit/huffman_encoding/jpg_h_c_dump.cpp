@@ -24,9 +24,9 @@ void JPG_H_C::dumpFile()
         || (jpg_enmDump_t)m_cfg->h_cEnmDump >= jpg_enmDump_t::INOUT
         || (jpg_enmDump_t)m_cfg->itfEnmDump >= jpg_enmDump_t::INOUT
     ) {
-        if (   m_cfg->idxMcuX == m_cfg->numMcuX - 1
-            && m_cfg->idxMcuY == m_cfg->numMcuY - 1
-            && m_cfg->idxMcuR == m_cfg->numMcuR - 1
+        if (   m_cfg->idxMbX == m_cfg->numMbX - 1
+            && m_cfg->idxMbY == m_cfg->numMbY - 1
+            && m_cfg->idxMbR == m_cfg->numMbR - 1
         ) {
             dumpNumRbsFrame();
         }
@@ -37,9 +37,9 @@ void JPG_H_C::dumpFile()
         || (jpg_enmDump_t)m_cfg->h_cEnmDump >= jpg_enmDump_t::INOUT
         || (jpg_enmDump_t)m_cfg->itfEnmDump >= jpg_enmDump_t::INOUT
     ) {
-        if (   m_cfg->idxMcuX == m_cfg->numMcuX - 1
-            && m_cfg->idxMcuY == m_cfg->numMcuY - 1
-            && m_cfg->idxMcuR == m_cfg->numMcuR - 1
+        if (   m_cfg->idxMbX == m_cfg->numMbX - 1
+            && m_cfg->idxMbY == m_cfg->numMbY - 1
+            && m_cfg->idxMbR == m_cfg->numMbR - 1
         ) {
             dumpDatRbsFrame();
         }

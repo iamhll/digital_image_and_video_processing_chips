@@ -33,7 +33,7 @@ public:
         );
 
     // set
-        void setDatRecFrame(const jpg_cfg_t cfg, const jpg_pxl_t datRecMcu[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU]);
+        void setDatRecFrame(const jpg_cfg_t cfg, const jpg_pxl_t datRecMb[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB]);
 };
 
 #endif /* __JPG_DMP_HPP__ */

@@ -13,7 +13,7 @@
 
 
 //*** FUNCTION *****************************************************************
-// procCoreMcuBT
+// procCorePre
 int JPG_H_C::procCorePre(int idxChn)
 {
     int numCoeRle = 0;

@@ -19,14 +19,14 @@ JPG_UNIT::JPG_UNIT()
     // pixel
     {
         // ori
-        m_datOriMcu = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU])
-            new        jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
-        memset(*m_datOriMcu, 0, sizeof(*m_datOriMcu));
+        m_datOriMb = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB])
+            new       jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
+        memset(*m_datOriMb, 0, sizeof(*m_datOriMb));
 
         // coe
-        m_datCoeMcu = (jpg_coe_t (*)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU])
-            new        jpg_coe_t    [JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
-        memset(*m_datCoeMcu, 0, sizeof(*m_datCoeMcu));
+        m_datCoeMb = (jpg_coe_t (*)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB])
+            new       jpg_coe_t    [JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
+        memset(*m_datCoeMb, 0, sizeof(*m_datCoeMb));
     }
 }
 
@@ -35,9 +35,9 @@ JPG_UNIT::~JPG_UNIT()
 {
     // pixel
     {
-        delete[] m_datOriMcu;
+        delete[] m_datOriMb;
 
-        delete[] m_datCoeMcu;
+        delete[] m_datCoeMb;
     }
 }
 
@@ -76,7 +76,7 @@ void JPG_UNIT::load()
     case jpg_enmLoad_t::PIPE:
         if ((jpg_enmInfo_t)m_cfg->enmInfo >= jpg_enmInfo_t::UNIT)
             cout << "  FRAME [" << setw(ceil(log10(m_cfg->numFrame))) << setfill('0') << m_cfg->idxFrame << "]"
-                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMcuY ))) << setfill('0') << m_cfg->idxMcuY  << "," << setw(ceil(log10(m_cfg->numMcuX))) << setfill('0') << m_cfg->idxMcuX << "]"
+                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMbY  ))) << setfill('0') << m_cfg->idxMbY  << "," << setw(ceil(log10(m_cfg->numMbX))) << setfill('0') << m_cfg->idxMbX << "]"
                 <<    " LOAD [PIPE]"
             << endl;
         loadPipe();
@@ -84,7 +84,7 @@ void JPG_UNIT::load()
     case jpg_enmLoad_t::FILE:
         if ((jpg_enmInfo_t)m_cfg->enmInfo >= jpg_enmInfo_t::UNIT)
             cout << "  FRAME [" << setw(ceil(log10(m_cfg->numFrame))) << setfill('0') << m_cfg->idxFrame << "]"
-                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMcuY ))) << setfill('0') << m_cfg->idxMcuY  << "," << setw(ceil(log10(m_cfg->numMcuX))) << setfill('0') << m_cfg->idxMcuX << "]"
+                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMbY  ))) << setfill('0') << m_cfg->idxMbY  << "," << setw(ceil(log10(m_cfg->numMbX))) << setfill('0') << m_cfg->idxMbX << "]"
                 <<    " LOAD [FILE]"
             << endl;
         loadFile();
@@ -92,7 +92,7 @@ void JPG_UNIT::load()
     case jpg_enmLoad_t::RANDOM:
         if ((jpg_enmInfo_t)m_cfg->enmInfo >= jpg_enmInfo_t::UNIT)
             cout << "  FRAME [" << setw(ceil(log10(m_cfg->numFrame))) << setfill('0') << m_cfg->idxFrame << "]"
-                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMcuY ))) << setfill('0') << m_cfg->idxMcuY  << "," << setw(ceil(log10(m_cfg->numMcuX))) << setfill('0') << m_cfg->idxMcuX << "]"
+                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMbY  ))) << setfill('0') << m_cfg->idxMbY  << "," << setw(ceil(log10(m_cfg->numMbX))) << setfill('0') << m_cfg->idxMbX << "]"
                 <<    " LOAD [RAND]"
             << endl;
         loadRand();
@@ -109,7 +109,7 @@ void JPG_UNIT::proc()
     if (m_cfgFlgProc) {
         if ((jpg_enmInfo_t)m_cfg->enmInfo >= jpg_enmInfo_t::UNIT)
             cout << "  FRAME [" << setw(ceil(log10(m_cfg->numFrame))) << setfill('0') << m_cfg->idxFrame << "]"
-                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMcuY ))) << setfill('0') << m_cfg->idxMcuY  << "," << setw(ceil(log10(m_cfg->numMcuX))) << setfill('0') << m_cfg->idxMcuX << "]"
+                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMbY  ))) << setfill('0') << m_cfg->idxMbY  << "," << setw(ceil(log10(m_cfg->numMbX))) << setfill('0') << m_cfg->idxMbX << "]"
                 <<    " LOAD [NORM]"
             << endl;
         procMain();
@@ -117,7 +117,7 @@ void JPG_UNIT::proc()
     else {
         if ((jpg_enmInfo_t)m_cfg->enmInfo >= jpg_enmInfo_t::UNIT)
             cout << "  FRAME [" << setw(ceil(log10(m_cfg->numFrame))) << setfill('0') << m_cfg->idxFrame << "]"
-                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMcuY ))) << setfill('0') << m_cfg->idxMcuY  << "," << setw(ceil(log10(m_cfg->numMcuX))) << setfill('0') << m_cfg->idxMcuX << "]"
+                <<    " UNIT [" << setw(ceil(log10(m_cfg->numMbY  ))) << setfill('0') << m_cfg->idxMbY  << "," << setw(ceil(log10(m_cfg->numMbX))) << setfill('0') << m_cfg->idxMbX << "]"
                 <<    " LOAD [SKIP]"
             << endl;
     }

@@ -265,30 +265,30 @@
         #define JPG_FUNC_ABS(dat)                    (((dat) >= 0) ? (dat) : -(dat))
 
     // NUMB
-        #define JPG_NUMB_CHN          3
-        #define JPG_NUMB_LAC          (JPG_NUMB_CHN == 1 ? 1 : 2)
-        #define JPG_NUMB_MCU_MAX_X    ((JPG_SIZE_FRAME_MAX_X + (JPG_SIZE_MCU_MIN - 1)) / JPG_SIZE_MCU_MIN)
-        #define JPG_NUMB_MCU_MAX_Y    ((JPG_SIZE_FRAME_MAX_Y + (JPG_SIZE_MCU_MIN - 1)) / JPG_SIZE_MCU_MIN)
-        #define JPG_NUMB_PXL_BLK      (JPG_SIZE_BLK * JPG_SIZE_BLK)
+        #define JPG_NUMB_CHN           3
+        #define JPG_NUMB_LAC           (JPG_NUMB_CHN == 1 ? 1 : 2)
+        #define JPG_NUMB_MB_MAX_X      ((JPG_SIZE_FRAME_MAX_X + (JPG_SIZE_MB_MIN - 1)) / JPG_SIZE_MB_MIN)
+        #define JPG_NUMB_MB_MAX_Y      ((JPG_SIZE_FRAME_MAX_Y + (JPG_SIZE_MB_MIN - 1)) / JPG_SIZE_MB_MIN)
+        #define JPG_NUMB_PXL_BLK       (JPG_SIZE_BLK * JPG_SIZE_BLK)
         #define JPG_NUMB_SYMBOL_MAX    256    ///< maximum number of symbols
 
     // SIZE
-        #define JPG_SIZE_MCU        16
-        #define JPG_SIZE_MCU_MIN    16
-        #define JPG_SIZE_BLK        8
-        #define JPG_SIZE_CODE_MAX   16    ///< maximum size of huffman codes
+        #define JPG_SIZE_MB          16
+        #define JPG_SIZE_MB_MIN      16
+        #define JPG_SIZE_BLK         8
+        #define JPG_SIZE_CODE_MAX    16    ///< maximum size of huffman codes
 
     // DATA
-        #define JPG_DATA_PXL_WD        8
-        #define JPG_DATA_PXL_MAX       ((1 << (JPG_DATA_PXL_WD)) - 1)
-        #define JPG_DATA_PXL_HALF      (1 << (JPG_DATA_PXL_WD - 1))
-        #define JPG_DATA_COE_WD_MAX    10
-        #define JPG_DATA_COE_MAX_DC    ( (1 << JPG_DATA_COE_WD_MAX      ) - 1)
-        #define JPG_DATA_COE_MIN_DC    (-(1 << JPG_DATA_COE_WD_MAX      )    )
-        #define JPG_DATA_COE_MAX_AC    ( (1 << (JPG_DATA_COE_WD_MAX - 1)) - 1)
-        #define JPG_DATA_COE_MIN_AC    (-(1 << (JPG_DATA_COE_WD_MAX - 1))    )
-        #define JPG_DATA_SHF_CH        1
-        #define JPG_DATA_QTZ_FRC_WD    16
+        #define JPG_DATA_PXL_WD         8
+        #define JPG_DATA_PXL_MAX        ((1 << (JPG_DATA_PXL_WD)) - 1)
+        #define JPG_DATA_PXL_HALF       (1 << (JPG_DATA_PXL_WD - 1))
+        #define JPG_DATA_COE_WD         10
+        #define JPG_DATA_COE_DC_MAX     ( (1 << JPG_DATA_COE_WD      ) - 1)
+        #define JPG_DATA_COE_DC_MIN     (-(1 << JPG_DATA_COE_WD      )    )
+        #define JPG_DATA_COE_AC_MAX     ( (1 << (JPG_DATA_COE_WD - 1)) - 1)
+        #define JPG_DATA_COE_AC_MIN     (-(1 << (JPG_DATA_COE_WD - 1))    )
+        #define JPG_DATA_SHIFT_CH       1
+        #define JPG_DATA_QTZ_FRAC_WD    16
 
         #define JPG_DATA_HDR_DQT           0xffdb  ///< constant header for define quantization table
         #define JPG_DATA_HDR_DHT           0xffc4  ///< constant header for define huffman      table

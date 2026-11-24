@@ -35,7 +35,7 @@ void JPG_H_C::procPrev()
                         if (idxX >= JPG_SIZE_BLK || idxY >= JPG_SIZE_BLK)
                             continue;
                         (*m_datCoeQtz   )[idxDqt][idxZigZag] = jpg_m_datCoeQtz[idxDqt][idxY][idxX];
-                        (*m_datCoeQtzInv)[idxDqt][idxZigZag] = round((double)(1 << JPG_DATA_QTZ_FRC_WD) / jpg_m_datCoeQtz[idxDqt][idxY][idxX]);
+                        (*m_datCoeQtzInv)[idxDqt][idxZigZag] = round((double)(1 << JPG_DATA_QTZ_FRAC_WD) / jpg_m_datCoeQtz[idxDqt][idxY][idxX]);
                         idxZigZag++;
                     }
                 }
@@ -45,7 +45,7 @@ void JPG_H_C::procPrev()
                         if (idxX >= JPG_SIZE_BLK || idxY >= JPG_SIZE_BLK)
                             continue;
                         (*m_datCoeQtz   )[idxDqt][idxZigZag] = jpg_m_datCoeQtz[idxDqt][idxY][idxX];
-                        (*m_datCoeQtzInv)[idxDqt][idxZigZag] = round((double)(1 << JPG_DATA_QTZ_FRC_WD) / jpg_m_datCoeQtz[idxDqt][idxY][idxX]);
+                        (*m_datCoeQtzInv)[idxDqt][idxZigZag] = round((double)(1 << JPG_DATA_QTZ_FRAC_WD) / jpg_m_datCoeQtz[idxDqt][idxY][idxX]);
                         idxZigZag++;
                     }
                 }
@@ -94,7 +94,7 @@ void JPG_H_C::procPrev()
     }
 
     // for the first mcu in each frame
-    if (m_cfg->idxMcuX == 0 && m_cfg->idxMcuY == 0 && m_cfg->idxMcuR == 0) {
+    if (m_cfg->idxMbX == 0 && m_cfg->idxMbY == 0 && m_cfg->idxMbR == 0) {
         // initialize bit stream
         m_numFbsFrame = 0;
         m_numRbsFrame = 0;
@@ -126,9 +126,9 @@ void JPG_H_C::procCore()
                                 idxX = idx - idxY;
                                 if (idxX >= JPG_SIZE_BLK || idxY >= JPG_SIZE_BLK)
                                     continue;
-                                int true_idxY = (idxSubY + m_cfg->idxMcuR) * JPG_SIZE_BLK + idxY;
+                                int true_idxY = (idxSubY + m_cfg->idxMbR) * JPG_SIZE_BLK + idxY;
                                 int true_idxX = idxSubX * JPG_SIZE_BLK + idxX;
-                                (*m_datCoeZigZag)[idxChn][idxZigZag] = (*m_datCoeMcu)[idxChn][true_idxY][true_idxX];
+                                (*m_datCoeZigZag)[idxChn][idxZigZag] = (*m_datCoeMb)[idxChn][true_idxY][true_idxX];
                                 idxZigZag++;
                             }
                         }
@@ -137,9 +137,9 @@ void JPG_H_C::procCore()
                                 idxY = idx - idxX;
                                 if (idxX >= JPG_SIZE_BLK || idxY >= JPG_SIZE_BLK)
                                     continue;
-                                int true_idxY = (idxSubY + m_cfg->idxMcuR) * JPG_SIZE_BLK + idxY;
+                                int true_idxY = (idxSubY + m_cfg->idxMbR) * JPG_SIZE_BLK + idxY;
                                 int true_idxX = idxSubX * JPG_SIZE_BLK + idxX;
-                                (*m_datCoeZigZag)[idxChn][idxZigZag] = (*m_datCoeMcu)[idxChn][true_idxY][true_idxX];
+                                (*m_datCoeZigZag)[idxChn][idxZigZag] = (*m_datCoeMb)[idxChn][true_idxY][true_idxX];
                                 idxZigZag++;
                             }
                         }
@@ -164,7 +164,7 @@ void JPG_H_C::procPost()
     JPG_UNIT::procPost();
 
     // for the last mcu in each frame
-    if (m_cfg->idxMcuX == m_cfg->numMcuX - 1 && m_cfg->idxMcuY == m_cfg->numMcuY - 1 && m_cfg->idxMcuR == m_cfg->numMcuR - 1) {
+    if (m_cfg->idxMbX == m_cfg->numMbX - 1 && m_cfg->idxMbY == m_cfg->numMbY - 1 && m_cfg->idxMbR == m_cfg->numMbR - 1) {
         // stuff
         if (m_numBitFrame % 8 > 0) {
             int lenStuff = 8 - m_numBitFrame % 8;

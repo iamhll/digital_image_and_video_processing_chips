@@ -21,5 +21,5 @@ void JPG_H_C::loadPipe()
     //JPG_UNIT::loadPipe();
 
     // information (dct)
-    m_dct->cpyCoeMcu(*m_datCoeMcu);
+    m_dct->cpyCoeMb(*m_datCoeMb);
 }

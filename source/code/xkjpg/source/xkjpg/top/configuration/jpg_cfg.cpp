@@ -56,9 +56,9 @@ int numArg, char *strArg[])
         assert(fpt != NULL);
         fseek(fpt, 0, SEEK_END);
         long siz = ftell(fpt);
-        int numFrame = siz / (cfg->sizFrameX * cfg->sizFrameY * sizeof(jpg_pxl_t) * (1 + ( cfg->numChn     == 1 ? 0
-                                                                                         : JPG_DATA_SHF_CH == 0 ? 2
-                                                                                         : JPG_DATA_SHF_CH == 1 ? 0.5
+        int numFrame = siz / (cfg->sizFrameX * cfg->sizFrameY * sizeof(jpg_pxl_t) * (1 + ( cfg->numChn       == 1 ? 0
+                                                                                         : JPG_DATA_SHIFT_CH == 0 ? 2
+                                                                                         : JPG_DATA_SHIFT_CH == 1 ? 0.5
                                                                                          : -1
                                                                                          )
                                                                                     )
@@ -67,9 +67,9 @@ int numArg, char *strArg[])
         ;
         cfg->numFrame = cfg->numFrame < numFrame ? cfg->numFrame : numFrame;
     }
-    cfg->numMcuX       = (cfg->sizFrameX + (cfg->sizMcu - 1)) / cfg->sizMcu;
-    cfg->numMcuY       = (cfg->sizFrameY + (cfg->sizMcu - 1)) / cfg->sizMcu;
-    cfg->numMcuR       = (jpg_enmFormat_t)cfg->enmFormat==jpg_enmFormat_t::YUV422 ? 2 : 1;
+    cfg->numMbX       = (cfg->sizFrameX + (cfg->sizMb - 1)) / cfg->sizMb;
+    cfg->numMbY       = (cfg->sizFrameY + (cfg->sizMb - 1)) / cfg->sizMb;
+    cfg->numMbR       = (jpg_enmFormat_t)cfg->enmFormat==jpg_enmFormat_t::YUV422 ? 2 : 1;
     cfg->numLaC        = cfg->numChn == 1 ? 1 : 2;
     cfg->trueSizFrameX = (cfg->sizFrameX +  2 - 1) /  2 *  2;
     cfg->trueSizFrameY = (cfg->sizFrameY +  2 - 1) /  2 *  2;

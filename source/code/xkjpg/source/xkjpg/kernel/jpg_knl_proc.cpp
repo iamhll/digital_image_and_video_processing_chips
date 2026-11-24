@@ -31,9 +31,9 @@ void JPG_KNL::procPrev()
 void JPG_KNL::procCore()
 {
     // loop each mcu
-    for (m_cfg->idxMcuY = 0; m_cfg->idxMcuY < m_cfg->numMcuY; ++m_cfg->idxMcuY) {
-        for (m_cfg->idxMcuR = 0; m_cfg->idxMcuR < m_cfg->numMcuR; ++m_cfg->idxMcuR) {
-            for (m_cfg->idxMcuX = 0; m_cfg->idxMcuX < m_cfg->numMcuX; ++m_cfg->idxMcuX) {
+    for (m_cfg->idxMbY = 0; m_cfg->idxMbY < m_cfg->numMbY; ++m_cfg->idxMbY) {
+        for (m_cfg->idxMbR = 0; m_cfg->idxMbR < m_cfg->numMbR; ++m_cfg->idxMbR) {
+            for (m_cfg->idxMbX = 0; m_cfg->idxMbX < m_cfg->numMbX; ++m_cfg->idxMbX) {
                 // cfg
                 updTic(enmFunc_t::PROC_CORE_MISC);
                 procCoreCfg();
@@ -65,12 +65,12 @@ void JPG_KNL::procCore()
 void JPG_KNL::procCoreCfg()
 {
     // configuration (true size)
-    bool flgBoundryX = (m_cfg->idxMcuX == m_cfg->sizFrameX / m_cfg->sizMcu) && (m_cfg->sizFrameX % m_cfg->sizMcu != 0);
-    bool flgBoundryY = (m_cfg->idxMcuY == m_cfg->sizFrameY / m_cfg->sizMcu) && (m_cfg->sizFrameY % m_cfg->sizMcu != 0);
-    int  datBoundryX = m_cfg->sizFrameX % m_cfg->sizMcu + (m_cfg->sizFrameX % m_cfg->sizMcu == 0) * m_cfg->sizMcu;
-    int  datBoundryY = m_cfg->sizFrameY % m_cfg->sizMcu + (m_cfg->sizFrameY % m_cfg->sizMcu == 0) * m_cfg->sizMcu;
-    m_cfg->trueSizMcuX = flgBoundryX ? datBoundryX : m_cfg->sizMcu;
-    m_cfg->trueSizMcuY = flgBoundryY ? datBoundryY : m_cfg->sizMcu;
+    bool flgBoundryX = (m_cfg->idxMbX == m_cfg->sizFrameX / m_cfg->sizMb) && (m_cfg->sizFrameX % m_cfg->sizMb != 0);
+    bool flgBoundryY = (m_cfg->idxMbY == m_cfg->sizFrameY / m_cfg->sizMb) && (m_cfg->sizFrameY % m_cfg->sizMb != 0);
+    int  datBoundryX = m_cfg->sizFrameX % m_cfg->sizMb + (m_cfg->sizFrameX % m_cfg->sizMb == 0) * m_cfg->sizMb;
+    int  datBoundryY = m_cfg->sizFrameY % m_cfg->sizMb + (m_cfg->sizFrameY % m_cfg->sizMb == 0) * m_cfg->sizMb;
+    m_cfg->trueSizMbX = flgBoundryX ? datBoundryX : m_cfg->sizMb;
+    m_cfg->trueSizMbY = flgBoundryY ? datBoundryY : m_cfg->sizMb;
 }
 
 // procPost

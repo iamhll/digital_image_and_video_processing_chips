@@ -13,7 +13,7 @@
 
 
 //*** FUNCTION *****************************************************************
-// procCoreMcuBT
+// procCoreEnc
 void JPG_H_C::procCoreEnc(int idxChn, int numCoeRle)
 {
     for (int idxCoeRle = 0; idxCoeRle < numCoeRle; ++idxCoeRle)

@@ -19,8 +19,8 @@ void JPG_UNIT::loadPipe()
     // pixel (ori)
     if (m_cfg->enmModRun == (int)jpg_enmModRun_t::ENC) {
         for (int c = 0; c < m_cfg->numChn; ++c) {
-            if (m_loadDatOriMcuFlg[c])
-                m_fth->cpyDatOriMcu((*m_datOriMcu)[c], *m_cfg, c);
+            if (m_loadDatOriMbFlg[c])
+                m_fth->cpyDatOriMb((*m_datOriMb)[c], *m_cfg, c);
         }
     }
 }

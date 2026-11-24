@@ -33,11 +33,11 @@ private:
 //--- PRIVATE VARIABLE -----------------
 private:
     // pixel (ori)
-        jpg_pxl_t (*m_true_datOriMcu)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
+        jpg_pxl_t (*m_true_datOriMb)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
 
     // pixel (rec)
-        jpg_pxl_t (*     m_datRecMcu)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
-        jpg_pxl_t (*m_true_datRecMcu)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
+        jpg_pxl_t (*     m_datRecMb)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
+        jpg_pxl_t (*m_true_datRecMb)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
 
     // transformation (tsf)
         //                     [pixel position y][pixel position x]
@@ -58,13 +58,13 @@ private:
     // process
         virtual void procPrev();
         virtual void procCore();
-                void procCoreMcuFT();
-                void procCoreMcuBT();
+                void procCoreMbFt();
+                void procCoreMbBt();
         virtual void procPost();
 
     // dump
         virtual void dumpFile();
-                void dumpDatRecMcu(int idxChn); bool m_dumpDatRecMcuFlg[3] = {0}; FILE *m_dumpDatRecMcuFpt[3];
+                void dumpDatRecMb(int idxChn); bool m_dumpDatRecMbFlg[3] = {0}; FILE *m_dumpDatRecMbFpt[3];
 
 
 //--- PUBLIC FUNCTION ------------------

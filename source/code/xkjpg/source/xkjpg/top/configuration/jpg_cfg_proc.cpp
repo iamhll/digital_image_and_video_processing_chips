@@ -22,11 +22,11 @@ void jpg_cfgRst(jpg_cfg_t *cfg)
 {
     // changeable
     cfg->idxFrame         = 0;
-    cfg->idxMcuX          = 0;
-    cfg->idxMcuY          = 0;
-    cfg->idxMcuR          = 0;
-    cfg->trueSizMcuX      = 0;
-    cfg->trueSizMcuY      = 0;
+    cfg->idxMbX           = 0;
+    cfg->idxMbY           = 0;
+    cfg->idxMbR           = 0;
+    cfg->trueSizMbX       = 0;
+    cfg->trueSizMbY       = 0;
     cfg->idxBsCfg         = 0;
 
     // top
@@ -44,7 +44,7 @@ void jpg_cfgRst(jpg_cfg_t *cfg)
     cfg->idxFrameBgn      = 0;
     cfg->sizFrameX        = 416;
     cfg->sizFrameY        = 240;
-    cfg->sizMcu           = 16;
+    cfg->sizMb            = 16;
     cfg->enmModRun        = 0;
     cfg->enmFormat        = 0;
     cfg->enmProc          = 0;
@@ -67,9 +67,9 @@ void jpg_cfgRst(jpg_cfg_t *cfg)
     cfg->itfEnmDump       = 0;
 
     // derived
-    cfg->numMcuX          = 0;
-    cfg->numMcuY          = 0;
-    cfg->numMcuR          = 0;
+    cfg->numMbX           = 0;
+    cfg->numMbY           = 0;
+    cfg->numMbR           = 0;
     cfg->numLaC           = 0;
     cfg->trueSizFrameX    = 416;
     cfg->trueSizFrameY    = 240;
@@ -100,7 +100,7 @@ jpg_cfg_t *cfg)
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    idxFrameBgn      index of the first frame to be processed" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    sizFrameX        size of frames in X (horizontal) direction" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    sizFrameY        size of frames in Y (vertical) direction" << endl;
-    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED) cout << "    sizMcu           size of the MCU" << endl;
+    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED) cout << "    sizMb            size of the MCU" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    enmModRun        enumerator for the running mode (0: encode; 1: decode)" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    enmFormat        enumerator for color format (0: YUV420; 1: YUV422)" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    enmProc          enumerator for the processing behavior (<value> 0: software 1: hardware)" << endl;
@@ -148,7 +148,7 @@ const string *strKey, const string *strDat)
     else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH    && (*strKey == "--idxFrameBgn"                      ))    cfg->idxFrameBgn      = datAsInt;
     else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH    && (*strKey == "--sizFrameX"      || *strKey == "-w"))    cfg->sizFrameX        = datAsInt;
     else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH    && (*strKey == "--sizFrameY"      || *strKey == "-h"))    cfg->sizFrameY        = datAsInt;
-    else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED && (*strKey == "--sizMcu"                           ))    cfg->sizMcu           = datAsInt;
+    else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED && (*strKey == "--sizMb"                            ))    cfg->sizMb           = datAsInt;
     else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH    && (*strKey == "--enmModRun"                        ))    cfg->enmModRun        = datAsInt;
     else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH    && (*strKey == "--enmFormat"                        ))    cfg->enmFormat        = datAsInt;
     else if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH    && (*strKey == "--enmProc"        || *strKey == "-e"))    cfg->enmProc          = datAsInt;
@@ -194,8 +194,8 @@ jpg_cfg_t *cfg)
         cerr << "[error from c model] cfg->sizFrameY should be within [32,16384]!" << endl;
         return 1;
     };
-    if (cfg->sizMcu < 16 || cfg->sizMcu > 16) {
-        cerr << "[error from c model] cfg->sizMcu should be within [16,16]!" << endl;
+    if (cfg->sizMb < 16 || cfg->sizMb > 16) {
+        cerr << "[error from c model] cfg->sizMb should be within [16,16]!" << endl;
         return 1;
     };
     if (cfg->enmModRun < 0 || cfg->enmModRun > 1) {
@@ -271,7 +271,7 @@ jpg_cfg_t *cfg)
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   )    cout << "--idxFrameBgn        " << cfg->idxFrameBgn << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   )    cout << "--sizFrameX          " << cfg->sizFrameX << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   )    cout << "--sizFrameY          " << cfg->sizFrameY << endl;
-    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--sizMcu             " << cfg->sizMcu << endl;
+    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--sizMb              " << cfg->sizMb << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   )    cout << "--enmModRun          " << cfg->enmModRun << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   )    cout << "--enmFormat          " << cfg->enmFormat << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   )    cout << "--enmProc            " << cfg->enmProc << endl;
@@ -286,9 +286,9 @@ jpg_cfg_t *cfg)
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--itfFlgProc         " << cfg->itfFlgProc << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--itfEnmLoad         " << cfg->itfEnmLoad << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--itfEnmDump         " << cfg->itfEnmDump << endl;
-    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numMcuX            " << cfg->numMcuX << endl;
-    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numMcuY            " << cfg->numMcuY << endl;
-    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numMcuR            " << cfg->numMcuR << endl;
+    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numMbX             " << cfg->numMbX << endl;
+    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numMbY             " << cfg->numMbY << endl;
+    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numMbR             " << cfg->numMbR << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--numLaC             " << cfg->numLaC << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--trueSizFrameX      " << cfg->trueSizFrameX << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED)    cout << "--trueSizFrameY      " << cfg->trueSizFrameY << endl;

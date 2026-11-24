@@ -68,7 +68,7 @@ void JPG_KNL::dumpFileRec()
 
     // dump
     for (int idxChn = 0; idxChn < m_cfg->numChn; idxChn++) {
-        int datShift = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
+        int datShift = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
         for(int i = 0 ;i < m_cfg->trueSizFrameY >> datShift; i++)
             fwrite((*m_datRecFrame)[idxChn][i], sizeof(jpg_pxl_t), m_cfg->trueSizFrameX >> datShift, m_dumpFileRecFpt);
     }
@@ -100,7 +100,7 @@ void JPG_KNL::dumpFileCsv()
     static double datSsimFull[3] = {0};
     static double datBitFull     =  0 ;
     static int    cntFrameFull   =  0 ;
-    int           datWeightY     = (1 << JPG_DATA_SHF_CH) * (1 << JPG_DATA_SHF_CH) ;
+    int           datWeightY     = (1 << JPG_DATA_SHIFT_CH) * (1 << JPG_DATA_SHIFT_CH) ;
     int           datWeightYuv   = datWeightY + 1 + 1;
 
     // open file
@@ -118,7 +118,7 @@ void JPG_KNL::dumpFileCsv()
     if ((jpg_enmModRun_t)m_cfg->enmModRun == jpg_enmModRun_t::ENC && m_cfg->flgDistortion[0]) {
         double datSe[JPG_NUMB_CHN] = {0};
         for (int idxChn = 0; idxChn < m_cfg->numChn; ++idxChn) {
-            int datShf = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
+            int datShf = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
             for (int j = 0; j < m_cfg->trueSizFrameY >> datShf; ++j) {
                 for (int i = 0; i < m_cfg->trueSizFrameX >> datShf; ++i) {
                     int datDif = (*m_datOriFrame)[idxChn][j][i] - (*m_datRecFrame)[idxChn][j][i];
@@ -261,7 +261,7 @@ void JPG_KNL::dumpFileCsv()
 void JPG_KNL::dumpDatOriFrame(
 int idxChn)
 {
-    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
+    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
     string strObj    = "datOriFrame";
     string strIdx[3] = {"Y", "U", "V"};
     string strTyp    = "S0I8F0";
@@ -285,7 +285,7 @@ int idxChn)
 void JPG_KNL::dumpDatRecFrame(
 int idxChn)
 {
-    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
+    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
     string strObj    = "datRecFrame";
     string strIdx[3] = {"Y", "U", "V"};
     string strTyp    = "S0I8F0";

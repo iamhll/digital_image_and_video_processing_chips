@@ -23,11 +23,11 @@
     struct jpg_cfg_t {
         // changeable
         int         idxFrame;
-        int         idxMcuX;
-        int         idxMcuY;
-        int         idxMcuR;
-        int         trueSizMcuX;
-        int         trueSizMcuY;
+        int         idxMbX;
+        int         idxMbY;
+        int         idxMbR;
+        int         trueSizMbX;
+        int         trueSizMbY;
         int         idxBsCfg;
 
         // top
@@ -44,7 +44,7 @@
         int         idxFrameBgn;
         int         sizFrameX;
         int         sizFrameY;
-        int         sizMcu;
+        int         sizMb;
         int         enmModRun;
         int         enmFormat;
         int         enmProc;
@@ -67,9 +67,9 @@
         int         itfEnmDump;
 
         // derived
-        int         numMcuX;
-        int         numMcuY;
-        int         numMcuR;
+        int         numMbX;
+        int         numMbY;
+        int         numMbR;
         int         numLaC;
         int         trueSizFrameX;
         int         trueSizFrameY;
@@ -78,11 +78,11 @@
         jpg_cfg_t &operator=(const jpg_cfg_t &cfg) {
             // changeable
             idxFrame            = cfg.idxFrame     ;
-            idxMcuX             = cfg.idxMcuX      ;
-            idxMcuY             = cfg.idxMcuY      ;
-            idxMcuR             = cfg.idxMcuR      ;
-            trueSizMcuX         = cfg.trueSizMcuX  ;
-            trueSizMcuY         = cfg.trueSizMcuY  ;
+            idxMbX              = cfg.idxMbX       ;
+            idxMbY              = cfg.idxMbY       ;
+            idxMbR              = cfg.idxMbR       ;
+            trueSizMbX          = cfg.trueSizMbX   ;
+            trueSizMbY          = cfg.trueSizMbY   ;
             idxBsCfg            = cfg.idxBsCfg     ;
 
             // top
@@ -99,7 +99,7 @@
             idxFrameBgn         = cfg.idxFrameBgn  ;
             sizFrameX           = cfg.sizFrameX    ;
             sizFrameY           = cfg.sizFrameY    ;
-            sizMcu              = cfg.sizMcu       ;
+            sizMb               = cfg.sizMb        ;
             enmModRun           = cfg.enmModRun    ;
             enmFormat           = cfg.enmFormat    ;
             enmProc             = cfg.enmProc      ;
@@ -122,9 +122,9 @@
             itfEnmDump          = cfg.itfEnmDump   ;
 
             // derived
-            numMcuX             = cfg.numMcuX      ;
-            numMcuY             = cfg.numMcuY      ;
-            numMcuR             = cfg.numMcuR      ;
+            numMbX              = cfg.numMbX       ;
+            numMbY              = cfg.numMbY       ;
+            numMbR              = cfg.numMbR       ;
             numLaC              = cfg.numLaC       ;
             trueSizFrameX       = cfg.trueSizFrameX;
             trueSizFrameY       = cfg.trueSizFrameY;

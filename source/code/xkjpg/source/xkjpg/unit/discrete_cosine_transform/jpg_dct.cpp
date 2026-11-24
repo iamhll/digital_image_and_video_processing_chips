@@ -21,20 +21,20 @@ JPG_DCT::JPG_DCT()
 
     // load (flg)
     for (int c = 0; c < JPG_NUMB_CHN; ++c)
-        m_loadDatOriMcuFlg[c] = 1;
+        m_loadDatOriMbFlg[c] = 1;
 
     // pixel (ori)
-    m_true_datOriMcu = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU])
-        new             jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
-    memset(*m_true_datOriMcu, 0, sizeof(*m_true_datOriMcu));
+    m_true_datOriMb = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB])
+        new            jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
+    memset(*m_true_datOriMb, 0, sizeof(*m_true_datOriMb));
 
     // pixel (rec)
-    m_datRecMcu      = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU])
-        new             jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
-    m_true_datRecMcu = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU])
-        new             jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MCU][JPG_SIZE_MCU];
-    memset(*     m_datRecMcu, 0, sizeof(*     m_datRecMcu));
-    memset(*m_true_datRecMcu, 0, sizeof(*m_true_datRecMcu));
+    m_datRecMb      = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB])
+        new            jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
+    m_true_datRecMb = (jpg_pxl_t (*)[JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB])
+        new            jpg_pxl_t    [JPG_NUMB_CHN][JPG_SIZE_MB][JPG_SIZE_MB];
+    memset(*     m_datRecMb, 0, sizeof(*     m_datRecMb));
+    memset(*m_true_datRecMb, 0, sizeof(*m_true_datRecMb));
 
     // transformation (tsf)
     m_datCoeTsf08 =  (double   (*)[JPG_SIZE_BLK][JPG_SIZE_BLK])
@@ -51,10 +51,10 @@ JPG_DCT::JPG_DCT()
 JPG_DCT::~JPG_DCT()
 {
     // delete
-    delete[] m_true_datOriMcu;
+    delete[] m_true_datOriMb;
 
-    delete[] m_datRecMcu;
-    delete[] m_true_datRecMcu;
+    delete[] m_datRecMb;
+    delete[] m_true_datRecMb;
 
     delete[] m_datCoeTsf08;
 

@@ -59,22 +59,22 @@ void JPG_KNL::loadFileOri()
     }
 
     // load
-    long offset = ((long)m_cfg->idxFrameBgn + m_cfg->idxFrame)                     // frame index
-        *         m_cfg->trueSizFrameX * m_cfg->trueSizFrameY                      // frame size of luma channel
-        *         (4 + ((m_cfg->numChn == 1 ? 0 : 8) >> (JPG_DATA_SHF_CH * 2)))    // normalized channel amount
+    long offset = ((long)m_cfg->idxFrameBgn + m_cfg->idxFrame)                       // frame index
+        *         m_cfg->trueSizFrameX * m_cfg->trueSizFrameY                        // frame size of luma channel
+        *         (4 + ((m_cfg->numChn == 1 ? 0 : 8) >> (JPG_DATA_SHIFT_CH * 2)))    // normalized channel amount
         /          4
-        *          sizeof(jpg_pxl_t)                                               // pixel bytes
+        *          sizeof(jpg_pxl_t)                                                 // pixel bytes
     ;
     fseek(m_loadFileOriFpt, offset, SEEK_SET);
     for (int idxChn = 0; idxChn < m_cfg->numChn; ++idxChn) {
-        int datShf = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
+        int datShf = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
         for (int j = 0; j < m_cfg->trueSizFrameY >> datShf; ++j)
             assert(fread((*m_datOriFrame)[idxChn][j], sizeof(jpg_pxl_t), m_cfg->trueSizFrameX >> datShf, m_loadFileOriFpt) == (size_t)m_cfg->trueSizFrameX >> datShf);
     }
 
     // extend
     for (int idxChn = 0; idxChn < m_cfg->numChn; ++idxChn) {
-        int datShf = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
+        int datShf = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
         for (int j = 0; j < m_cfg->trueSizFrameY >> datShf; ++j) {
             for (int i = m_cfg->trueSizFrameX >> datShf; i < m_cfg->sizFrameX >> datShf; ++i)
                 (*m_datOriFrame)[idxChn][j][i] = (*m_datOriFrame)[idxChn][j][(m_cfg->trueSizFrameX >> datShf) - 1];

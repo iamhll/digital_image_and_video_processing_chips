@@ -13,8 +13,8 @@
 
 
 //*** FUNCTION *****************************************************************
-// procCoreMcuFT
-void JPG_DCT::procCoreMcuFT()
+// procCoreMbFt
+void JPG_DCT::procCoreMbFt()
 {
     // variables
     double datCoeFT1D[JPG_SIZE_BLK][JPG_SIZE_BLK];
@@ -32,7 +32,7 @@ void JPG_DCT::procCoreMcuFT()
                         datCoeFT1D[idxX][idxY] = 0;
                         for (int idxM = 0; idxM < JPG_SIZE_BLK; ++idxM) {
                             datCoeFT1D[idxX][idxY] += (*m_datCoeTsf08)[idxX][idxM]
-                                *                     (     (jpg_coe_t)(*m_true_datOriMcu)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxM]
+                                *                     (     (jpg_coe_t)(*m_true_datOriMb)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxM]
                                                         -   JPG_DATA_PXL_HALF
                                                       )
                             ;
@@ -56,10 +56,10 @@ void JPG_DCT::procCoreMcuFT()
                 // save data
                 for (int idxY = 0; idxY < JPG_SIZE_BLK; ++idxY) {
                     for (int idxX = 0; idxX < JPG_SIZE_BLK; ++idxX) {
-                        (*m_datCoeMcu)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxX]
+                        (*m_datCoeMb)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxX]
                             = (idxY == 0) && (idxX == 0)
-                            ? JPG_FUNC_CLP(JPG_DATA_COE_MIN_DC, JPG_DATA_COE_MAX_DC, round(datCoeFT2D[idxY][idxX] * (*m_datCoeQtzInv)[idxChn][idxY][idxX]))
-                            : JPG_FUNC_CLP(JPG_DATA_COE_MIN_AC, JPG_DATA_COE_MAX_AC, round(datCoeFT2D[idxY][idxX] * (*m_datCoeQtzInv)[idxChn][idxY][idxX]))
+                            ? JPG_FUNC_CLP(JPG_DATA_COE_DC_MIN, JPG_DATA_COE_DC_MAX, round(datCoeFT2D[idxY][idxX] * (*m_datCoeQtzInv)[idxChn][idxY][idxX]))
+                            : JPG_FUNC_CLP(JPG_DATA_COE_AC_MIN, JPG_DATA_COE_AC_MAX, round(datCoeFT2D[idxY][idxX] * (*m_datCoeQtzInv)[idxChn][idxY][idxX]))
                         ;
                     }
                 }

@@ -22,28 +22,28 @@ void JPG_DCT::dumpFile()
     //...
     if ((jpg_enmDump_t)m_cfg->dctEnmDump >= jpg_enmDump_t::INOUT) {
         for (int c = 0; c< JPG_NUMB_CHN; ++c) {
-            dumpDatRecMcu(c);
+            dumpDatRecMb(c);
         }
     }
 }
 
-// dumpDatRecMcu
-void JPG_DCT::dumpDatRecMcu(
+// dumpDatRecMb
+void JPG_DCT::dumpDatRecMb(
 int idxChn)
 {
-    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHF_CH;
-    string strObj    = "datRecMcu";
+    int    datShf    = idxChn == 0 ? 0 : JPG_DATA_SHIFT_CH;
+    string strObj    = "datRecMb";
     string strIdx[3] = {"Y", "U", "V"};
     string strTyp    = "S0I8F0";
     string strPst    = "dat";
     int    datMsk    = 0xff;
     string strFmt    = "%02x";
-    int    siz       = (m_cfg->sizMcu >> datShf);
+    int    siz       = (m_cfg->sizMb >> datShf);
     int    idxDlt    = 1;
-    JPG_FUNC_DUMP_D_2(m_dumpDatRecMcuFlg[idxChn]
-        ,             m_dumpDatRecMcuFpt[idxChn]
+    JPG_FUNC_DUMP_D_2(m_dumpDatRecMbFlg[idxChn]
+        ,             m_dumpDatRecMbFpt[idxChn]
         ,             strObj, strIdx[idxChn], strTyp, strPst
-        ,             (*m_datRecMcu)[idxChn]
+        ,             (*m_datRecMb)[idxChn]
         ,             datMsk, strFmt
         ,             siz, idxDlt
         ,             siz, idxDlt

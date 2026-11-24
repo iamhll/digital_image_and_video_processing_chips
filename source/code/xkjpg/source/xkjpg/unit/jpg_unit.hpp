@@ -54,12 +54,12 @@ protected:
         jpg_enmLoad_t m_cfgEnmLoad = (jpg_enmLoad_t)0;
 
     // pixel (ori)
-        //                      [channel     ][pixel position y][pixel position x]
-        jpg_pxl_t (*m_datOriMcu)[JPG_NUMB_CHN][JPG_SIZE_MCU    ][JPG_SIZE_MCU    ]; bool m_loadDatOriMcuFlg[JPG_NUMB_CHN] = {0};
+        //                     [channel     ][pixel position y][pixel position x]
+        jpg_pxl_t (*m_datOriMb)[JPG_NUMB_CHN][JPG_SIZE_MB     ][JPG_SIZE_MB     ]; bool m_loadDatOriMbFlg[JPG_NUMB_CHN] = {0};
 
     // pixel (coe)
-        //                      [channel     ][pixel position y][pixel position x]
-        jpg_coe_t (*m_datCoeMcu)[JPG_NUMB_CHN][JPG_SIZE_MCU    ][JPG_SIZE_MCU    ];
+        //                     [channel     ][pixel position y][pixel position x]
+        jpg_coe_t (*m_datCoeMb)[JPG_NUMB_CHN][JPG_SIZE_MB     ][JPG_SIZE_MB     ];
 
     // time
         #ifdef JPG_KNOB_TIME
@@ -91,8 +91,8 @@ protected:
 
     // dump
         virtual void dumpFile();
-        void         dumpDatOriMcu(int idxChn); bool m_dumpDatOriMcuFlg[3] = {0}; FILE *m_dumpDatOriMcuFpt[3];
-        void         dumpDatCoeMcu(int idxChn); bool m_dumpDatCoeMcuFlg[3] = {0}; FILE *m_dumpDatCoeMcuFpt[3];
+        void         dumpDatOriMb(int idxChn); bool m_dumpDatOriMbFlg[3] = {0}; FILE *m_dumpDatOriMbFpt[3];
+        void         dumpDatCoeMb(int idxChn); bool m_dumpDatCoeMbFlg[3] = {0}; FILE *m_dumpDatCoeMbFpt[3];
 
 
 //--- PROTECTED INLINE -----------------
@@ -111,10 +111,10 @@ public:
 
 //--- PUBLIC INLINE --------------------
 public:
-    // cpyCoeMcu
-        inline void cpyCoeMcu(void *dst)
+    // cpyCoeMb
+        inline void cpyCoeMb(void *dst)
         {
-            memcpy(dst, m_datCoeMcu, sizeof(*m_datCoeMcu));
+            memcpy(dst, m_datCoeMb, sizeof(*m_datCoeMb));
         }
 
     // dspRunTime

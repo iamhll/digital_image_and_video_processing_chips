@@ -13,8 +13,8 @@
 
 
 //*** FUNCTION *****************************************************************
-// procCoreMcuBT
-void JPG_DCT::procCoreMcuBT()
+// procCoreMbBt
+void JPG_DCT::procCoreMbBt()
 {
     // variables
     double datCoeBT1D[JPG_SIZE_BLK][JPG_SIZE_BLK];
@@ -33,7 +33,7 @@ void JPG_DCT::procCoreMcuBT()
                         datCoeBT1D[idxX][idxY] = 0;
                         for (int idxM = 0; idxM < JPG_SIZE_BLK; ++idxM) {
                             datCoeBT1D[idxX][idxY] += (*m_datCoeTsf08)[idxM][idxX]
-                                *                     (*m_datCoeMcu)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxM]
+                                *                     (*m_datCoeMb)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxM]
                                 *                      jpg_m_datCoeQtz[idxLaC][idxY][idxM]
                             ;
                         }
@@ -56,7 +56,7 @@ void JPG_DCT::procCoreMcuBT()
                 // save data
                 for (int idxY = 0; idxY < JPG_SIZE_BLK; ++idxY) {
                     for (int idxX = 0; idxX < JPG_SIZE_BLK; ++idxX) {
-                        (*m_true_datRecMcu)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxX] =
+                        (*m_true_datRecMb)[idxChn][idxSubY * JPG_SIZE_BLK + idxY][idxSubX * JPG_SIZE_BLK + idxX] =
                             JPG_FUNC_CLP(0, JPG_DATA_PXL_MAX, round(datCoeBT2D[idxY][idxX] + JPG_DATA_PXL_HALF));
                     }
                 }
