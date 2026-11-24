@@ -90,7 +90,7 @@ jpg_cfg_t *cfg)
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    strFileInp       full location of the input file" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    strFileOut       full location of the output file" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    strPrefixDump    dump prefix" << endl;
-    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED) cout << "    strPrefixLoad    load prefixon)" << endl;
+    if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::DETAILED) cout << "    strPrefixLoad    load prefix" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    flgDumpCsv       enable flag for the dump of csv-format log" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    flgDumpYuvRec    enable flag for the dump of reconstructed YUV" << endl;
     if (JPG_CFG_ENUM_LVL_RLS >= jpg_enmLvlCfg_t::ROUGH   ) cout << "    flgDumpDbg       enable flag for the dump of debug information" << endl;

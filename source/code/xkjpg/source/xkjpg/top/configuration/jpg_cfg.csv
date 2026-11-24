@@ -13,7 +13,7 @@ changeable,idxBsCfg,detailed,1,/,int,/,/,/,/,read index pointer of full bitstrea
 top,strFileInp,rough,1,i,string,/,/,/,xkjpg.yuv,full location of the input file
 top,strFileOut,rough,1,o,string,/,/,/,xkjpg,full location of the output file
 top,strPrefixDump,rough,1,d,string,/,/,/,/,dump prefix
-top,strPrefixLoad,detailed,1,l,string,/,/,/,/,load prefixon)
+top,strPrefixLoad,detailed,1,l,string,/,/,/,/,load prefix
 top,flgDumpCsv,rough,1,/,bool,/,/,/,1,enable flag for the dump of csv-format log
 top,flgDumpYuvRec,rough,1,/,bool,/,/,/,1,enable flag for the dump of reconstructed YUV
 top,flgDumpDbg,rough,1,/,bool,/,/,/,0,enable flag for the dump of debug information

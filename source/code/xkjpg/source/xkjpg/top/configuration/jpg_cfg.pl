@@ -25,7 +25,7 @@
         printf $fpt "    //\n";
         printf $fpt "    //  Filename       : $strFileName\n";
         printf $fpt "    //  Author         : Huang Leilei\n";
-        printf $fpt "    //  Status         : phase 000
+        printf $fpt "    //  Status         : phase 000\n";
         printf $fpt "    //  Created        : 2026-09-17\n";
        #printf $fpt "    //  Created        : %04d-%02d-%02d\n", $year+1900, $mon+1, $mday;
         printf $fpt "    //  Description    : $strDescription\n";
