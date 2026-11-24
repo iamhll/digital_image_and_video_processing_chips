@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
     //
     //  Filename       : jpg_cfg_dump.cpp
-    //  Author         : Li Yanzhong
+    //  Author         : Huang Leilei
     //  Status         : phase 000
     //  Created        : 2026-09-17
     //  Description    : configuration related codes (dump)

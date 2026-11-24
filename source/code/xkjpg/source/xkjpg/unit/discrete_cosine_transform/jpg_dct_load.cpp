@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
     //
     //  Filename       : jpg_dct_load.cpp
-    //  Author         : Li Yanzhong
+    //  Author         : Huang Leilei
     //  Status         : phase 000
     //  Created        : 2026-09-17
     //  Description    : discrete_cosine_transform related codes (load)

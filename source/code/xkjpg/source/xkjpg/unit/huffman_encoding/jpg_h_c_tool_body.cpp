@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
     //
     //  Filename       : jpg_h_c_tool_body.cpp
-    //  Author         : Li Yanzhong
+    //  Author         : Huang Leilei
     //  Status         : phase 000
     //  Created        : 2026-09-17
     //  Description    : huffman_encoding related codes (encoding tool)

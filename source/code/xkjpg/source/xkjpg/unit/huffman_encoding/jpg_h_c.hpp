@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
     //
     //  Filename       : jpg_h_c.hpp
-    //  Author         : Li Yanzhong
+    //  Author         : Huang Leilei
     //  Status         : phase 000
     //  Created        : 2026-09-17
     //  Description    : huffman_encoding related headers
@@ -100,7 +100,10 @@ private:
 
     // proc
         virtual void procPrev();
+                void procPrevIni();
         virtual void procCore();
+                int  procCorePre(int idxChn);
+                void procCoreEnc(int idxChn, int numCoeRle);
         virtual void procPost();
 
     // dump

@@ -57,6 +57,9 @@
     include_directories(../unit/huffman_decoding             )
     include_directories(../common                            )
 
+    link_directories(/home/llhuang/PROJECT/ECNU/pj_git_digital_image_and_video_processing_chips/source/code/xkjpg/source/xkjpg/unit/discrete_cosine_transform)
+    link_directories(/home/llhuang/PROJECT/ECNU/pj_git_digital_image_and_video_processing_chips/source/code/xkjpg/source/xkjpg/unit/huffman_encoding)
+
 
 #*** SOURCE ********************************************************************
     aux_source_directory(../top                                SOURCE)
@@ -73,3 +76,4 @@
 
 #*** EXECUTION *****************************************************************
     add_executable(xkjpg ${SOURCE})
+    target_link_libraries(xkjpg jpgdctft jpgdctbt jpghcini jpghcpre jpghcenc)
